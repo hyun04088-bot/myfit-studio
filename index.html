@@ -698,6 +698,14 @@
           return false;
         }
         return new Promise((resolve) => {
+          let settled = false;
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            if (!ok) this.fallbackMode = true;
+            resolve(ok);
+          };
+          setTimeout(() => finish(false), 1200);
           try {
             const req = indexedDB.open('MyFitStudioDB', 1);
             req.onupgradeneeded = (e) => {
@@ -706,11 +714,11 @@
               if (!db.objectStoreNames.contains('looks')) db.createObjectStore('looks', { keyPath: 'id' });
               if (!db.objectStoreNames.contains('prefs')) db.createObjectStore('prefs', { keyPath: 'key' });
             };
-            req.onsuccess = (e) => { this.db = e.target.result; resolve(true); };
-            req.onerror = () => { this.fallbackMode = true; resolve(false); };
+            req.onsuccess = (e) => { this.db = e.target.result; finish(true); };
+            req.onerror = () => finish(false);
+            req.onblocked = () => finish(false);
           } catch (err) {
-            this.fallbackMode = true;
-            resolve(false);
+            finish(false);
           }
         });
       },
@@ -2013,11 +2021,4 @@
       document.getElementById('cropActionHint').classList.toggle('hidden', tool !== 'crop' && tool !== 'lasso');
       if (tool === 'crop') document.getElementById('cropActionHint').textContent = '옷 부분만 네모로 드래그하면 즉시 잘립니다';
       if (tool === 'lasso') document.getElementById('cropActionHint').textContent = '손가락으로 옷 테두리를 한 바퀴 둘러 그려주세요';
-      document.getElementById('brushSizeWrap').classList.toggle('hidden', tool !== 'erase' && tool !== 'restore');
-      document.getElementById('wandTolWrap').classList.toggle('hidden', tool !== 'wand');
-    }
-
-    function getCanvasPoint(e) {
-      const rect = editor.canvas.getBoundingClientRect();
-      return {
-        x: ((e.clientX - rect.
+      document.getElementById('brushSizeWrap').classList.toggle('hidden', tool !== 'erase' && tool !== 'restor
