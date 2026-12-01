@@ -16,9 +16,7 @@
       theme: {
         extend: {
           colors: { ink: '#18181b', paper: '#f7f6f2', cream: '#fbfaf7' },
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', '"Pretendard"', '"Noto Sans KR"', 'sans-serif']
-          }
+          fontFamily: { sans: ['-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', '"Pretendard"', '"Noto Sans KR"', 'sans-serif'] }
         }
       }
     };
@@ -29,59 +27,49 @@
       margin: 0; padding: 0; background: #f4f3ee; color: #18181b;
       overscroll-behavior-y: none; user-select: none; -webkit-user-select: none;
     }
-    body {
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
-    }
+    body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
     .bg-studio-white { background-color: #ffffff; }
     .bg-studio-ivory { background-color: #f9f7f2; }
     .bg-studio-coolgray { background-color: #eff1f4; }
     .bg-studio-linen {
       background-color: #f4efe6;
-      background-image: radial-gradient(rgba(24, 24, 27, 0.045) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(24,24,27,0.045) 1px, transparent 1px);
       background-size: 16px 16px;
     }
     .bg-studio-grid {
       background-color: #fafaf8;
-      background-image:
-        linear-gradient(to right, rgba(24, 24, 27, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(24, 24, 27, 0.045) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(24,24,27,0.045) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(24,24,27,0.045) 1px, transparent 1px);
       background-size: 24px 24px;
     }
     .checkerboard {
-      background-color: #ffffff;
-      background-image:
-        linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
-        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
-        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
+      background-color: #fff;
+      background-image: linear-gradient(45deg, #e5e5e5 25%, transparent 25%),
+                        linear-gradient(-45deg, #e5e5e5 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #e5e5e5 75%),
+                        linear-gradient(-45deg, transparent 75%, #e5e5e5 75%);
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
-    .garment-shadow { filter: drop-shadow(0 10px 14px rgba(24, 24, 27, 0.14)); }
+    .garment-shadow { filter: drop-shadow(0 10px 14px rgba(24,24,27,0.14)); }
     .stage-item { position: absolute; touch-action: none; transform-origin: center center; }
     .stage-item.is-selected { outline: 1.5px solid #18181b; outline-offset: 3px; border-radius: 10px; }
     .resize-handle {
       position: absolute; right: -10px; bottom: -10px; width: 24px; height: 24px;
-      border-radius: 9999px; background: #18181b; border: 2.5px solid #ffffff;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
-      display: flex; align-items: center; justify-content: center;
-      cursor: nwse-resize; touch-action: none; z-index: 40;
+      border-radius: 9999px; background: #18181b; border: 2.5px solid #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.22); display: flex; align-items: center;
+      justify-content: center; cursor: nwse-resize; touch-action: none; z-index: 40;
     }
-    input[type="range"] {
-      -webkit-appearance: none; appearance: none;
-      height: 5px; border-radius: 999px; background: #e5e5e0; outline: none;
-    }
+    input[type="range"] { -webkit-appearance: none; appearance: none; height: 5px; border-radius: 999px; background: #e5e5e0; outline: none; }
     input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none;
-      width: 18px; height: 18px; border-radius: 999px;
-      background: #18181b; border: 2px solid #ffffff;
-      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28); cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 999px;
+      background: #18181b; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,0.28); cursor: pointer;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     .animate-spin-fast { animation: spinSlow 0.8s linear infinite; }
+    .perspective-stage { perspective: 900px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -94,64 +82,60 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-ink truncate">MYFIT STUDIO</h1>
-            <span class="px-1.5 py-0.5 rounded-md bg-stone-100 text-[9px] font-bold text-stone-500">APP</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-indigo-50 text-[9px] font-extrabold text-indigo-600">V2.0</span>
           </div>
-          <p class="text-[10px] text-stone-400 truncate">2D AI 누끼 코디보드 · 내 옷장</p>
+          <p class="text-[10px] text-stone-400 truncate">3단 레이어드 · 3D 회전 · AI 누끼</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnInstallApp" class="px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-ink text-[11px] font-bold flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-          <span>앱 설치</span>
-        </button>
-        <button id="btnOpenSaveModal" class="px-2.5 py-1.5 rounded-xl border border-stone-200 bg-white text-ink text-[11px] font-bold flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
-          </svg>
-          <span>저장</span>
-        </button>
-        <button id="btnExportPng" class="w-8 h-8 rounded-xl bg-ink text-white flex items-center justify-center shadow-sm" title="이미지 저장">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-          </svg>
-        </button>
+        <button id="btnInstallApp" class="px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-ink text-[11px] font-bold">앱 설치</button>
+        <button id="btnOpenSaveModal" class="px-2.5 py-1.5 rounded-xl border border-stone-200 bg-white text-ink text-[11px] font-bold">저장</button>
+        <button id="btnExportClothesOnly" class="px-2.5 py-1.5 rounded-xl bg-ink text-white text-[11px] font-bold shadow-sm">코디 저장</button>
       </div>
     </div>
   </header>
 
-  <!-- 메인 작업 공간 -->
+  <!-- 메인 작업 영역 -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-3 py-3 grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
 
-    <!-- 2D 피팅 스테이지 -->
+    <!-- 2D/3D 피팅 스테이지 -->
     <section class="lg:col-span-7 bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden flex flex-col">
-      <div class="px-3 py-2.5 border-b border-stone-100 bg-white flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      <div class="px-3 py-2.5 border-b border-stone-100 bg-white flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
         <div class="inline-flex p-0.5 rounded-xl bg-stone-100 shrink-0">
-          <button id="btnModeBoard" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-ink text-white">세로 보드</button>
-          <button id="btnModeMannequin" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600">마네킹</button>
+          <button id="btnModeBoard" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-ink text-white">세로 보드</button>
+          <button id="btnModeMannequin" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600">마네킹</button>
+          <button id="btnMode3D" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-indigo-600">🔄 360°</button>
         </div>
 
         <div id="boardQuickTools" class="flex items-center gap-1 shrink-0">
-          <button id="btnOuterLayerMode" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">아우터: 옆배치</button>
-          <button id="btnToggleEmptySlots" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">빈칸 표시</button>
-          <button id="btnResetBoardLayout" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">정렬</button>
+          <button id="btnOuterLayerMode" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">아우터: 옆배치</button>
+          <button id="btnToggleEmptySlots" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">빈칸 표시</button>
+          <button id="btnResetBoardLayout" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">정렬</button>
         </div>
 
         <div id="mannequinQuickTools" class="hidden flex items-center gap-1 shrink-0">
-          <button id="btnToggleTuck" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">빼입기</button>
-          <button id="btnToggleOuterOpen" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">아우터 오픈</button>
-          <button id="btnResetMannequinPos" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">초기화</button>
+          <button id="btnToggleTuck" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">빼입기</button>
+          <button id="btnToggleOuterOpen" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">아우터 오픈</button>
+          <button id="btnResetMannequinPos" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600 whitespace-nowrap">초기화</button>
         </div>
       </div>
 
-      <div id="stageCanvas" class="relative w-full h-[490px] sm:h-[560px] bg-studio-ivory overflow-hidden select-none" style="touch-action: none;">
+      <!-- 캔버스 스테이지 -->
+      <div id="stageCanvas" class="relative w-full h-[510px] sm:h-[570px] bg-studio-ivory overflow-hidden select-none perspective-stage" style="touch-action: none;">
         <div id="mannequinLayer" class="hidden absolute inset-0 pointer-events-none flex items-center justify-center">
           <svg id="mannequinSvg" class="w-full h-full"></svg>
         </div>
         <div id="headGuide" class="absolute pointer-events-none flex items-center justify-center rounded-full border border-dashed border-stone-300/90 bg-white/40 text-[10px] font-semibold text-stone-400">머리</div>
-        <div id="garmentsLayer" class="absolute inset-0"></div>
+        <div id="garmentsLayer" class="absolute inset-0" style="transform-style: preserve-3d;"></div>
+
+        <!-- 360도 턴테이블 컨트롤 바 -->
+        <div id="turntableControlBar" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-40 px-3.5 py-2 rounded-2xl bg-white/95 backdrop-blur-md border border-stone-200 shadow-lg flex items-center gap-2.5 w-[88%] max-w-xs">
+          <span class="text-[11px] font-extrabold text-indigo-600 whitespace-nowrap">360°</span>
+          <input type="range" id="rangeTurntableAngle" min="-180" max="180" value="0" class="flex-1" />
+          <span id="valTurntableAngle" class="text-[11px] font-mono font-bold text-ink w-9 text-right">0°</span>
+          <button id="btnResetAngle" class="px-2 py-0.5 rounded-lg bg-stone-100 text-[10px] font-bold text-ink">정면</button>
+        </div>
 
         <!-- 선택 아이템 플로팅 툴바 -->
         <div id="stageQuickBar" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-50 px-2 py-1.5 rounded-2xl bg-ink/92 backdrop-blur-md text-white shadow-lg flex items-center gap-1 text-[11px] max-w-[95%] overflow-x-auto no-scrollbar">
@@ -165,16 +149,16 @@
           <button id="btnQuickDeselect" class="px-2 py-0.5 rounded-lg bg-white/25 font-bold whitespace-nowrap">완료</button>
         </div>
 
-        <!-- AI 누끼 로딩 오버레이 -->
-        <div id="aiLoadingOverlay" class="hidden absolute inset-0 z-50 bg-white/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <!-- 점진적 AI 누끼 로딩 오버레이 -->
+        <div id="aiLoadingOverlay" class="hidden absolute inset-0 z-50 bg-white/88 backdrop-blur-sm flex items-center justify-center p-4">
           <div class="bg-white rounded-2xl border border-stone-200 shadow-xl px-5 py-4 max-w-xs w-full text-center space-y-2.5">
             <div class="w-9 h-9 mx-auto rounded-full border-2 border-stone-200 border-t-ink animate-spin-fast"></div>
             <div>
               <p id="aiLoadingTitle" class="text-xs font-extrabold text-ink">AI 정밀 누끼 처리 중...</p>
-              <p id="aiLoadingSub" class="text-[11px] text-stone-500 mt-0.5">배경을 분리하고 있어요</p>
+              <p id="aiLoadingSub" class="text-[11px] text-stone-500 mt-0.5">의류 영역을 탐색하고 있어요 (0%)</p>
             </div>
-            <div class="w-full h-1.5 rounded-full bg-stone-100 overflow-hidden">
-              <div id="aiLoadingBar" class="h-full bg-ink transition-all duration-300" style="width: 20%"></div>
+            <div class="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+              <div id="aiLoadingBar" class="h-full bg-ink transition-all duration-150" style="width: 5%"></div>
             </div>
           </div>
         </div>
@@ -197,8 +181,7 @@
         </div>
       </div>
     </section>
-
-    <!-- 제어 패널 -->
+    <!-- 우측(모바일 하단) 제어 패널 -->
     <section class="lg:col-span-5 bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden flex flex-col">
       <div class="grid grid-cols-4 border-b border-stone-100 bg-white px-1.5 pt-1.5">
         <button data-tab="outfit" class="main-tab py-2.5 text-[11px] font-extrabold text-ink border-b-2 border-ink">부위별 코디</button>
@@ -214,7 +197,7 @@
       </div>
 
       <!-- 탭 1: 부위별 코디 -->
-      <div id="tabPanelOutfit" class="p-3.5 space-y-3.5">
+      <div id="tabPanelOutfit" class="p-3.5 space-y-3">
         <div class="p-2.5 rounded-2xl bg-paper border border-stone-200/70 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <span class="text-[11px] font-bold text-ink">누끼 방식</span>
@@ -229,17 +212,43 @@
           </label>
         </div>
 
-        <div id="slotSelectorGrid" class="grid grid-cols-6 gap-1.5"></div>
+        <!-- 9개 부위 슬롯 그리드 (모자, 상의1 이너, 상의2 미들, 아우터, 하의, 스타킹/양말, 신발, 가방, 악세서리) -->
+        <div id="slotSelectorGrid" class="grid grid-cols-5 gap-1.5"></div>
 
         <div class="p-3.5 rounded-2xl bg-cream border border-stone-200/80 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span id="activeSlotTitle" class="text-sm font-extrabold text-ink">상의</span>
+              <span id="activeSlotTitle" class="text-sm font-extrabold text-ink">상의 2 (미들)</span>
               <span id="activeSlotStatus" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-200/70 text-stone-600">비어있음</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button id="btnUploadPhoto" class="px-3 py-1.5 rounded-xl bg-ink text-white text-[11px] font-bold">사진 올리기</button>
               <button id="btnEmptySlot" class="hidden px-2.5 py-1.5 rounded-xl border border-stone-200 bg-white text-stone-500 text-[11px] font-bold">비우기</button>
+            </div>
+          </div>
+
+          <!-- 상의 멀티 레이어드 가이드 박스 -->
+          <div id="topLayerGuideBox" class="hidden p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-indigo-900">👕 상의 3단 레이어드 순서</span>
+              <span class="text-[10px] text-indigo-600 font-semibold">안쪽 → 바깥쪽</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button data-layer-jump="top1" class="layer-jump-btn py-1.5 px-2 rounded-lg text-[10px] font-bold border border-indigo-200 bg-white text-indigo-900">1. 이너(티/셔츠)</button>
+              <button data-layer-jump="top2" class="layer-jump-btn py-1.5 px-2 rounded-lg text-[10px] font-bold border border-indigo-200 bg-white text-indigo-900">2. 미들(후드/니트)</button>
+              <button data-layer-jump="outer" class="layer-jump-btn py-1.5 px-2 rounded-lg text-[10px] font-bold border border-indigo-200 bg-white text-indigo-900">3. 아우터(패딩)</button>
+            </div>
+            <p class="text-[10px] text-indigo-700 leading-snug">예: <strong>1. 셔츠</strong> 카라·밑단이 보이도록 <strong>2. 후드</strong>를 살짝 짧게 조절하고, 위에 <strong>3. 아우터</strong>를 걸치세요.</p>
+          </div>
+
+          <!-- 악세서리 다중 착용 관리 박스 -->
+          <div id="accessoryMultiBox" class="hidden p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-amber-900">💍 다중 악세서리 착용 목록</span>
+              <button id="btnAddMoreAccessory" class="px-2.5 py-1 rounded-lg bg-ink text-white text-[10px] font-bold">+ 악세서리 추가</button>
+            </div>
+            <div id="accessoryItemsList" class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] text-amber-700">목걸이·벨트·안경 등 여러 개를 동시에 얹을 수 있어요</span>
             </div>
           </div>
 
@@ -251,7 +260,7 @@
           </div>
 
           <div id="emptySlotHintBox" class="space-y-2 pt-1">
-            <p class="text-[11px] text-stone-500 leading-relaxed">위 화면의 점선 칸을 누르거나 <strong>사진 올리기</strong>로 쇼핑몰 캡처를 올리면 자동으로 옷만 따서 입혀줍니다.</p>
+            <p class="text-[11px] text-stone-500 leading-relaxed">위 보드의 점선 칸을 누르거나 <strong>사진 올리기</strong>로 옷 캡처를 올리면 자동으로 옷만 따서 입혀줍니다.</p>
             <div class="flex items-center justify-between pt-1">
               <span class="text-[11px] font-semibold text-stone-500">사진 없이 색감만 보기</span>
               <button id="btnUseTemplate" class="px-2.5 py-1 rounded-lg border border-stone-200 bg-white text-[11px] font-bold text-stone-700">기본 실루엣</button>
@@ -278,6 +287,7 @@
               <button data-outer-style="side" class="outer-style-btn py-2 px-1 rounded-xl text-[11px] font-bold border border-ink bg-ink text-white">옆배치</button>
               <button data-outer-style="closed" class="outer-style-btn py-2 px-1 rounded-xl text-[11px] font-semibold border border-stone-200 bg-white text-stone-600">전체 덮기</button>
             </div>
+
             <div id="outerOpenGapWrap" class="hidden space-y-1">
               <div class="flex justify-between text-[11px]">
                 <span class="font-medium text-stone-600">앞섬 열림 간격</span>
@@ -285,6 +295,7 @@
               </div>
               <input type="range" id="rangeOuterOpenGap" min="8" max="56" value="28" class="w-full" />
             </div>
+
             <div id="outerHalfSideWrap" class="hidden flex items-center justify-between">
               <span class="text-[11px] font-medium text-stone-600">걸치는 방향</span>
               <div class="inline-flex p-0.5 rounded-lg bg-stone-200/70">
@@ -292,6 +303,7 @@
                 <button data-half-side="right" class="half-side-btn px-2.5 py-1 rounded-md text-[11px] font-bold bg-ink text-white">오른쪽 반</button>
               </div>
             </div>
+
             <div class="space-y-1">
               <div class="flex justify-between text-[11px]">
                 <span class="font-medium text-stone-600">아우터 투명도</span>
@@ -308,8 +320,9 @@
                 <span class="font-semibold text-stone-600">아이템 크기 비율</span>
                 <span id="valBoardScale" class="font-mono font-bold text-ink">100%</span>
               </div>
-              <input type="range" id="rangeBoardScale" min="50" max="175" value="100" class="w-full" />
+              <input type="range" id="rangeBoardScale" min="35" max="185" value="100" class="w-full" />
             </div>
+
             <div id="mannequinCmWrap" class="hidden space-y-2.5">
               <div class="flex flex-wrap gap-1.5" id="fitPresetButtons"></div>
               <div class="space-y-1">
@@ -317,14 +330,14 @@
                   <span class="font-semibold text-stone-600">총장 (cm)</span>
                   <span id="valLengthCm" class="font-mono font-bold text-ink">68 cm</span>
                 </div>
-                <input type="range" id="rangeLengthCm" min="14" max="135" value="68" class="w-full" />
+                <input type="range" id="rangeLengthCm" min="10" max="140" value="68" class="w-full" />
               </div>
               <div class="space-y-1">
                 <div class="flex justify-between text-[11px]">
                   <span class="font-semibold text-stone-600">너비 / 품 (cm)</span>
                   <span id="valWidthCm" class="font-mono font-bold text-ink">54 cm</span>
                 </div>
-                <input type="range" id="rangeWidthCm" min="16" max="88" value="54" class="w-full" />
+                <input type="range" id="rangeWidthCm" min="10" max="92" value="54" class="w-full" />
               </div>
             </div>
           </div>
@@ -352,31 +365,45 @@
         <div id="wardrobeGrid" class="grid grid-cols-3 gap-2 max-h-[380px] overflow-y-auto"></div>
       </div>
 
-      <!-- 탭 3: 체형 마네킹 -->
-      <div id="tabPanelBody" class="hidden p-3.5 space-y-4">
-        <div class="p-3 rounded-2xl bg-paper border border-stone-200/70 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-extrabold text-ink">내 체형 프로필 자동 저장</p>
-            <p class="text-[11px] text-stone-500">마네킹 모드에서 내 비율에 맞춰 옷 크기를 계산해요</p>
+      <!-- 탭 3: 체형 마네킹 (남/녀 성별 + 여성 가슴/골반 상세 조절) -->
+      <div id="tabPanelBody" class="hidden p-3.5 space-y-3.5">
+        <div class="p-3 rounded-2xl bg-paper border border-stone-200/70 flex items-center justify-between gap-2">
+          <div class="inline-flex p-0.5 rounded-xl bg-stone-200/80">
+            <button id="btnGenderFemale" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-ink text-white">👩 여성 체형</button>
+            <button id="btnGenderMale" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-stone-600">👨 남성 체형</button>
           </div>
           <button id="btnSwitchToMannequin" class="px-2.5 py-1.5 rounded-xl bg-ink text-white text-[11px] font-bold shrink-0">마네킹 보기</button>
         </div>
-        <div class="space-y-3">
+
+        <div class="space-y-2.5">
           <div class="space-y-1">
-            <div class="flex justify-between text-xs"><span class="font-semibold text-stone-600">키</span><span id="valBodyHeight" class="font-mono font-bold text-ink">172 cm</span></div>
-            <input type="range" id="rangeBodyHeight" min="150" max="195" value="172" class="w-full" />
+            <div class="flex justify-between text-xs"><span class="font-semibold text-stone-600">키</span><span id="valBodyHeight" class="font-mono font-bold text-ink">165 cm</span></div>
+            <input type="range" id="rangeBodyHeight" min="148" max="195" value="165" class="w-full" />
           </div>
           <div class="space-y-1">
-            <div class="flex justify-between text-xs"><span class="font-semibold text-stone-600">어깨너비</span><span id="valBodyShoulder" class="font-mono font-bold text-ink">44 cm</span></div>
-            <input type="range" id="rangeBodyShoulder" min="34" max="56" value="44" class="w-full" />
+            <div class="flex justify-between text-xs"><span class="font-semibold text-stone-600">어깨너비</span><span id="valBodyShoulder" class="font-mono font-bold text-ink">38 cm</span></div>
+            <input type="range" id="rangeBodyShoulder" min="32" max="56" value="38" class="w-full" />
           </div>
           <div class="space-y-1">
-            <div class="flex justify-between text-xs"><span class="font-semibold text-stone-600">체형 볼륨</span><span id="valBodyBuild" class="font-mono font-bold text-ink">보통</span></div>
-            <input type="range" id="rangeBodyBuild" min="82" max="124" value="100" class="w-full" />
+            <div class="flex justify-between text-xs"><span class="font-semibold text-stone-600">전체 체형 볼륨</span><span id="valBodyBuild" class="font-mono font-bold text-ink">보통</span></div>
+            <input type="range" id="rangeBodyBuild" min="80" max="126" value="98" class="w-full" />
           </div>
+
+          <!-- 여성 전용 상세 볼륨 컨트롤 -->
+          <div id="femaleCurveControls" class="p-3 rounded-2xl bg-rose-50/50 border border-rose-100 space-y-2.5">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs"><span class="font-semibold text-rose-900">가슴 볼륨</span><span id="valBodyBust" class="font-mono font-bold text-rose-950">보통 (B-C)</span></div>
+              <input type="range" id="rangeBodyBust" min="75" max="130" value="100" class="w-full" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs"><span class="font-semibold text-rose-900">골반 너비 / 라인</span><span id="valBodyHip" class="font-mono font-bold text-rose-950">보통 (100%)</span></div>
+              <input type="range" id="rangeBodyHip" min="84" max="126" value="100" class="w-full" />
+            </div>
+          </div>
+
           <div class="space-y-1">
-            <div class="flex justify-between text-xs"><span class="font-semibold text-stone-600">다리 길이 비율</span><span id="valBodyLegs" class="font-mono font-bold text-ink">47%</span></div>
-            <input type="range" id="rangeBodyLegs" min="43" max="52" value="47" class="w-full" />
+            <div class="flex justify-between text-xs"><span class="font-semibold text-stone-600">다리 길이 비율</span><span id="valBodyLegs" class="font-mono font-bold text-ink">48%</span></div>
+            <input type="range" id="rangeBodyLegs" min="43" max="53" value="48" class="w-full" />
           </div>
           <div class="space-y-1.5 pt-1">
             <span class="text-xs font-semibold text-stone-600">마네킹 톤</span>
@@ -390,7 +417,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-xs font-extrabold text-ink">저장된 코디 룩북</h2>
-            <p class="text-[10px] text-stone-400">터치하면 해당 코디를 그대로 불러옵니다</p>
+            <p class="text-[10px] text-stone-400">옷만 투명 PNG로 저장하거나 코디를 불러옵니다</p>
           </div>
           <button id="btnOpenSaveModal2" class="px-3 py-1.5 rounded-xl bg-ink text-white text-[11px] font-bold">+ 현재 코디 저장</button>
         </div>
@@ -450,9 +477,9 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
       <div>
         <h3 class="text-base font-extrabold text-ink">현재 코디 저장</h3>
-        <p class="text-xs text-stone-500 mt-0.5">내 폰에 썸네일과 함께 영구 저장됩니다</p>
+        <p class="text-xs text-stone-500 mt-0.5">내 폰에 순수 착장 썸네일과 함께 저장됩니다</p>
       </div>
-      <input type="text" id="inputLookName" placeholder="예: 가을 퍼코트 데이트룩" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm outline-none focus:border-ink" />
+      <input type="text" id="inputLookName" placeholder="예: 셔츠+후드 레이어드 데이트룩" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm outline-none focus:border-ink" />
       <div class="flex justify-end gap-2">
         <button id="btnCancelSaveLook" class="px-4 py-2 rounded-xl border border-stone-200 text-xs font-bold text-stone-600">취소</button>
         <button id="btnConfirmSaveLook" class="px-5 py-2 rounded-xl bg-ink text-white text-xs font-extrabold">저장하기</button>
@@ -493,54 +520,31 @@
   <div id="toastEl" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-ink/92 text-white text-xs font-semibold shadow-xl opacity-0 translate-y-2 transition-all duration-200 max-w-[90vw] text-center"></div>
   <canvas id="workCanvas" class="hidden"></canvas>
   <canvas id="exportCanvas" class="hidden"></canvas>
-
   <script>
-    // 1. PWA 아이콘 및 매니페스트 자동 연결
+    // 1. PWA 아이콘 & 매니페스트 자동 설정
     (async function setupPWA() {
       try {
         const makeIcon = (s) => {
-          const c = document.createElement('canvas');
-          c.width = s; c.height = s;
-          const x = c.getContext('2d');
-          x.fillStyle = '#18181b';
-          x.fillRect(0, 0, s, s);
-          x.fillStyle = '#ffffff';
-          x.font = `900 ${Math.round(s * 0.36)}px sans-serif`;
-          x.textAlign = 'center';
-          x.textBaseline = 'middle';
-          x.fillText('MF', s / 2, s / 2);
+          const c = document.createElement('canvas'); c.width = s; c.height = s;
+          const x = c.getContext('2d'); x.fillStyle = '#18181b'; x.fillRect(0, 0, s, s);
+          x.fillStyle = '#fff'; x.font = `900 ${Math.round(s * 0.36)}px sans-serif`;
+          x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MF', s / 2, s / 2);
           return c.toDataURL('image/png');
         };
         const ic = makeIcon(192);
-        const link = document.createElement('link');
-        link.rel = 'apple-touch-icon';
-        link.href = ic;
+        const link = document.createElement('link'); link.rel = 'apple-touch-icon'; link.href = ic;
         document.head.appendChild(link);
-
-        let hasStatic = false;
-        if (location.protocol.startsWith('http')) {
-          try { hasStatic = (await fetch('./manifest.json', { method: 'HEAD' })).ok; } catch (_) {}
-        }
-        if (!hasStatic) {
-          const mf = {
-            name: 'MYFIT STUDIO', short_name: 'MYFIT', start_url: '.',
-            display: 'standalone', orientation: 'portrait',
-            background_color: '#f4f3ee', theme_color: '#18181b',
-            icons: [
-              { src: ic, sizes: '192x192', type: 'image/png' },
-              { src: makeIcon(512), sizes: '512x512', type: 'image/png' }
-            ]
-          };
-          const el = document.getElementById('pwaManifestLink');
-          if (el) el.href = URL.createObjectURL(new Blob([JSON.stringify(mf)], { type: 'application/manifest+json' }));
-        }
-        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        }
+        const mf = {
+          name: 'MYFIT STUDIO', short_name: 'MYFIT', start_url: '.', display: 'standalone',
+          orientation: 'portrait', background_color: '#f4f3ee', theme_color: '#18181b',
+          icons: [{ src: ic, sizes: '192x192', type: 'image/png' }, { src: makeIcon(512), sizes: '512x512', type: 'image/png' }]
+        };
+        const el = document.getElementById('pwaManifestLink');
+        if (el) el.href = URL.createObjectURL(new Blob([JSON.stringify(mf)], { type: 'application/manifest+json' }));
       } catch (_) {}
     })();
 
-    // 2. IndexedDB 대용량 영구 저장소
+    // 2. IndexedDB 영구 저장소
     const MyFitDB = {
       db: null, fallback: false, memW: [], memL: [],
       async init() {
@@ -550,7 +554,7 @@
           const end = (ok) => { if (!done) { done = true; if (!ok) this.fallback = true; res(ok); } };
           setTimeout(() => end(false), 900);
           try {
-            const req = indexedDB.open('MyFitStudioDB', 1);
+            const req = indexedDB.open('MyFitStudioDB_V2', 1);
             req.onupgradeneeded = (e) => {
               const db = e.target.result;
               if (!db.objectStoreNames.contains('wardrobe')) db.createObjectStore('wardrobe', { keyPath: 'id' });
@@ -616,24 +620,33 @@
       }
     };
 
-    // 3. 기본 데이터 및 앱 상태
-    const SLOTS = ['hat', 'top', 'outer', 'bottom', 'shoes', 'bag'];
-    const SLOT_NAMES = { hat: '모자', top: '상의', outer: '아우터', bottom: '하의', shoes: '신발', bag: '가방' };
+    // 3. 9대 슬롯 및 3단 상의 레이어드 정의
+    const SLOTS = ['hat', 'top1', 'top2', 'outer', 'bottom', 'socks', 'shoes', 'bag', 'acc'];
+    const SLOT_NAMES = {
+      hat: '모자', top1: '상의1(이너)', top2: '상의2(미들)', outer: '아우터',
+      bottom: '하의', socks: '스타킹/양말', shoes: '신발', bag: '가방', acc: '악세서리'
+    };
     const VERTICAL_LAYOUT = {
-      hat: { xPct: 0, yPct: -39, wPct: 24, hPct: 11, isSide: false },
-      top: { xPct: 0, yPct: -11, wPct: 36, hPct: 24, isSide: false },
-      bottom: { xPct: 0, yPct: 16, wPct: 30, hPct: 29, isSide: false },
-      shoes: { xPct: 0, yPct: 39, wPct: 25, hPct: 12, isSide: false },
-      outer: { xPct: 31, yPct: -5, wPct: 29, hPct: 30, isSide: true },
-      bag: { xPct: -32, yPct: 10, wPct: 23, hPct: 18, isSide: true }
+      hat: { xPct: 0, yPct: -40, wPct: 22, hPct: 10, isSide: false },
+      top1: { xPct: -24, yPct: -15, wPct: 24, hPct: 19, isSide: true },
+      top2: { xPct: 0, yPct: -12, wPct: 35, hPct: 23, isSide: false },
+      outer: { xPct: 30, yPct: -6, wPct: 28, hPct: 29, isSide: true },
+      bottom: { xPct: 0, yPct: 15, wPct: 30, hPct: 28, isSide: false },
+      socks: { xPct: -27, yPct: 31, wPct: 18, hPct: 15, isSide: true },
+      shoes: { xPct: 0, yPct: 39, wPct: 24, hPct: 11, isSide: false },
+      bag: { xPct: -31, yPct: 8, wPct: 21, hPct: 16, isSide: true },
+      acc: { xPct: 29, yPct: 24, wPct: 18, hPct: 13, isSide: true }
     };
     const FIT_PRESETS = {
-      hat: [{ label: '컴팩트', l: 15, w: 20 }, { label: '기본', l: 18, w: 23 }, { label: '깊은 핏', l: 21, w: 25 }, { label: '넓은 챙', l: 19, w: 32 }],
-      top: [{ label: '크롭', l: 52, w: 48 }, { label: '정핏', l: 65, w: 51 }, { label: '세미오버', l: 71, w: 57 }, { label: '오버핏', l: 77, w: 63 }],
-      outer: [{ label: '크롭자켓', l: 58, w: 55 }, { label: '블레이저', l: 75, w: 57 }, { label: '하프코트', l: 92, w: 62 }, { label: '롱코트', l: 114, w: 64 }],
-      bottom: [{ label: '반바지', l: 48, w: 44 }, { label: '슬림', l: 96, w: 40 }, { label: '세미와이드', l: 102, w: 49 }, { label: '와이드', l: 106, w: 58 }],
-      shoes: [{ label: '로우', l: 13, w: 28 }, { label: '스니커즈', l: 16, w: 30 }, { label: '청키', l: 18, w: 33 }, { label: '부츠', l: 25, w: 31 }],
-      bag: [{ label: '미니', l: 20, w: 20 }, { label: '미디엄', l: 28, w: 28 }, { label: '빅토트', l: 38, w: 38 }, { label: '백팩', l: 44, w: 33 }]
+      hat: [{ label: '컴팩트', l: 15, w: 20 }, { label: '기본', l: 18, w: 23 }, { label: '깊은 핏', l: 21, w: 25 }],
+      top1: [{ label: '이너티', l: 64, w: 46 }, { label: '레이어드셔츠', l: 74, w: 50 }, { label: '목폴라', l: 66, w: 45 }],
+      top2: [{ label: '크롭', l: 52, w: 48 }, { label: '정핏', l: 65, w: 52 }, { label: '오버후드', l: 74, w: 60 }],
+      outer: [{ label: '크롭자켓', l: 58, w: 55 }, { label: '블레이저', l: 75, w: 57 }, { label: '롱패딩/코트', l: 112, w: 64 }],
+      bottom: [{ label: '반바지/스커트', l: 46, w: 44 }, { label: '슬림', l: 96, w: 40 }, { label: '와이드', l: 105, w: 58 }],
+      socks: [{ label: '발목양말', l: 14, w: 14 }, { label: '니삭스', l: 42, w: 18 }, { label: '스타킹', l: 88, w: 34 }],
+      shoes: [{ label: '로우', l: 13, w: 28 }, { label: '스니커즈', l: 16, w: 30 }, { label: '부츠', l: 26, w: 31 }],
+      bag: [{ label: '미니', l: 20, w: 20 }, { label: '미디엄', l: 28, w: 28 }, { label: '빅토트', l: 38, w: 38 }],
+      acc: [{ label: '목걸이', l: 22, w: 18 }, { label: '벨트', l: 10, w: 38 }, { label: '선글라스', l: 10, w: 18 }]
     };
     const FASHION_COLORS = ['#18181b', '#f8fafc', '#d6d3cd', '#78716c', '#3b2f2f', '#1e3a5f', '#4a5d4e', '#7f1d1d', '#c29b70', '#cbd5e1'];
     const SKIN_TONES = [
@@ -647,9 +660,11 @@
     function createDefaultGarment(slot) {
       const lay = VERTICAL_LAYOUT[slot];
       const def = {
-        hat: { l: 18, w: 23, c: '#18181b' }, top: { l: 68, w: 54, c: '#f8fafc' },
-        outer: { l: 96, w: 62, c: '#3b2f2f' }, bottom: { l: 102, w: 49, c: '#1e3a5f' },
-        shoes: { l: 16, w: 30, c: '#18181b' }, bag: { l: 28, w: 28, c: '#78716c' }
+        hat: { l: 18, w: 23, c: '#18181b' }, top1: { l: 72, w: 49, c: '#ffffff' },
+        top2: { l: 65, w: 54, c: '#78716c' }, outer: { l: 96, w: 62, c: '#18181b' },
+        bottom: { l: 102, w: 49, c: '#1e3a5f' }, socks: { l: 84, w: 32, c: '#27272a' },
+        shoes: { l: 16, w: 30, c: '#18181b' }, bag: { l: 28, w: 28, c: '#78716c' },
+        acc: { l: 18, w: 20, c: '#c29b70' }
       }[slot];
       return {
         fillMode: 'empty', color: def.c, extractedColor: def.c,
@@ -661,22 +676,19 @@
     }
 
     const state = {
-      activeTab: 'outfit', activeSlot: 'top', stageSelectedSlot: null,
-      viewMode: 'board', outerStyle: 'side', outerOpenGap: 28,
-      outerHalfSide: 'right', outerOpacity: 100, showEmptySlots: true,
-      tuckIn: false, outerOpen: true, backdrop: 'ivory',
+      activeTab: 'outfit', activeSlot: 'top2', stageSelectedSlot: null, selectedAccId: null,
+      viewMode: 'board', turntableAngle: 0,
+      outerStyle: 'side', outerOpenGap: 28, outerHalfSide: 'right', outerOpacity: 100,
+      showEmptySlots: true, tuckIn: false, outerOpen: true, backdrop: 'ivory',
       cutoutEngine: 'ai', autoSaveWardrobe: true, wardrobeFilter: 'all',
-      zOrder: ['bottom', 'top', 'outer', 'shoes', 'hat', 'bag'],
-      body: { height: 172, shoulder: 44, build: 100, legRatio: 47, skinTone: 'ivory' },
-      garments: {
-        hat: createDefaultGarment('hat'), top: createDefaultGarment('top'),
-        outer: createDefaultGarment('outer'), bottom: createDefaultGarment('bottom'),
-        shoes: createDefaultGarment('shoes'), bag: createDefaultGarment('bag')
-      },
+      zOrder: ['socks', 'bottom', 'top1', 'top2', 'outer', 'shoes', 'hat', 'bag', 'acc'],
+      body: { gender: 'female', height: 165, shoulder: 38, build: 98, bust: 100, hip: 100, legRatio: 48, skinTone: 'ivory' },
+      garments: Object.fromEntries(SLOTS.map(s => [s, createDefaultGarment(s)])),
+      extraAccessories: [],
       wardrobe: [], savedLooks: []
     };
 
-    let deferredInstallPrompt = null, pendingUploadTargetSlot = 'top', aiModuleCache = null, toastTimer = null;
+    let deferredInstallPrompt = null, pendingUploadTargetSlot = 'top2', pendingAddExtraAcc = false, aiModuleCache = null, toastTimer = null, loadingAnimTimer = null;
 
     function showToast(msg) {
       const el = document.getElementById('toastEl');
@@ -690,30 +702,41 @@
       }, 2600);
     }
 
-    function setAiLoading(vis, title = 'AI 정밀 누끼 처리 중...', sub = '배경을 분리하고 있어요', pct = 25) {
+    // 25% 멈춤 현상을 없앤 부드러운 점진적 로딩바
+    let currentLoadPct = 0, targetLoadPct = 0;
+    function setAiLoading(vis, title = 'AI 정밀 누끼 처리 중...', sub = '배경을 분리하고 있어요', targetPct = 20) {
       const el = document.getElementById('aiLoadingOverlay');
-      el.classList.toggle('hidden', !vis);
-      if (vis) {
-        document.getElementById('aiLoadingTitle').textContent = title;
-        document.getElementById('aiLoadingSub').textContent = sub;
-        document.getElementById('aiLoadingBar').style.width = `${pct}%`;
+      if (!vis) {
+        clearInterval(loadingAnimTimer); loadingAnimTimer = null;
+        document.getElementById('aiLoadingBar').style.width = '100%';
+        setTimeout(() => { el.classList.add('hidden'); currentLoadPct = 0; targetLoadPct = 0; }, 160);
+        return;
+      }
+      el.classList.remove('hidden');
+      document.getElementById('aiLoadingTitle').textContent = title;
+      targetLoadPct = Math.max(targetLoadPct, targetPct);
+      if (!loadingAnimTimer) {
+        currentLoadPct = 4;
+        loadingAnimTimer = setInterval(() => {
+          if (currentLoadPct < targetLoadPct) currentLoadPct += Math.max(0.8, (targetLoadPct - currentLoadPct) * 0.16);
+          else if (currentLoadPct < 94) currentLoadPct += 0.35;
+          const p = Math.min(98, Math.round(currentLoadPct));
+          document.getElementById('aiLoadingBar').style.width = `${p}%`;
+          const stepTxt = p < 25 ? '의류 영역 탐색 중' : p < 55 ? '배경 및 소품 분리 중' : p < 82 ? '윤곽선 정밀 다듬는 중' : '최종 마무리 중';
+          document.getElementById('aiLoadingSub').textContent = `${stepTxt} (${p}%)`;
+        }, 90);
       }
     }
 
     function loadImage(src) {
       return new Promise((res, rej) => {
-        const i = new Image();
-        i.crossOrigin = 'anonymous';
-        i.onload = () => res(i);
-        i.onerror = rej;
-        i.src = src;
+        const i = new Image(); i.crossOrigin = 'anonymous';
+        i.onload = () => res(i); i.onerror = rej; i.src = src;
       });
     }
 
     function extractDominantColorFromCanvas(c) {
-      const { width: w, height: h } = c;
-      const d = c.getContext('2d').getImageData(0, 0, w, h).data;
-      const b = {};
+      const { width: w, height: h } = c, d = c.getContext('2d').getImageData(0, 0, w, h).data, b = {};
       const st = Math.max(4, Math.floor((w * h) / 4000)) * 4;
       for (let i = 0; i < d.length; i += st) {
         if (d[i + 3] < 160) continue;
@@ -726,104 +749,68 @@
     }
 
     function trimTransparentCanvas(src) {
-      const w = src.width, h = src.height;
-      const d = src.getContext('2d').getImageData(0, 0, w, h).data;
+      const w = src.width, h = src.height, d = src.getContext('2d').getImageData(0, 0, w, h).data;
       let minX = w, minY = h, maxX = -1, maxY = -1;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          if (d[(y * w + x) * 4 + 3] > 20) {
-            if (x < minX) minX = x; if (x > maxX) maxX = x;
-            if (y < minY) minY = y; if (y > maxY) maxY = y;
-          }
-        }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (d[(y * w + x) * 4 + 3] > 20) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
       }
       if (maxX < minX || maxY < minY) return src;
       const sx = Math.max(0, minX - 4), sy = Math.max(0, minY - 4);
       const sw = Math.min(w - sx, (maxX - minX + 1) + 8), sh = Math.min(h - sy, (maxY - minY + 1) + 8);
-      const out = document.createElement('canvas');
-      out.width = sw; out.height = sh;
+      const out = document.createElement('canvas'); out.width = sw; out.height = sh;
       out.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
       return out;
     }
 
-    function compressDataUrlFromCanvas(c, maxSide = 740) {
+    function compressDataUrlFromCanvas(c, maxSide = 720) {
       const s = Math.min(1, maxSide / Math.max(c.width, c.height));
       if (s >= 1) return c.toDataURL('image/png');
       const out = document.createElement('canvas');
-      out.width = Math.max(1, Math.round(c.width * s));
-      out.height = Math.max(1, Math.round(c.height * s));
+      out.width = Math.max(1, Math.round(c.width * s)); out.height = Math.max(1, Math.round(c.height * s));
       out.getContext('2d').drawImage(c, 0, 0, out.width, out.height);
       return out.toDataURL('image/png');
     }
 
-    // 4. 쇼핑몰 캡처 스마트 누끼 (빠른 모드 및 백업)
     function smartShoppingMallCutout(img) {
       const work = document.getElementById('workCanvas');
       const s = Math.min(1, 660 / Math.max(img.naturalWidth, img.naturalHeight));
-      const w = Math.max(2, Math.round(img.naturalWidth * s));
-      const h = Math.max(2, Math.round(img.naturalHeight * s));
+      const w = Math.max(2, Math.round(img.naturalWidth * s)), h = Math.max(2, Math.round(img.naturalHeight * s));
       work.width = w; work.height = h;
       const ctx = work.getContext('2d', { willReadFrequently: true });
-      ctx.clearRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
-
-      const imgData = ctx.getImageData(0, 0, w, h);
-      const d = imgData.data;
-      const isTall = (h / w) > 1.45;
-      const topCut = isTall ? Math.floor(h * 0.14) : 0;
-      const botCut = isTall ? Math.floor(h * 0.72) : h;
-
+      ctx.clearRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+      const imgData = ctx.getImageData(0, 0, w, h), d = imgData.data;
+      const isTall = (h / w) > 1.45, topCut = isTall ? Math.floor(h * 0.14) : 0, botCut = isTall ? Math.floor(h * 0.72) : h;
       const pts = [];
       for (let y = Math.floor(h * 0.25); y < Math.floor(h * 0.58); y += 12) pts.push([4, y], [w - 5, y]);
       if (!isTall) pts.push([4, 4], [w - 5, 4], [4, h - 5], [w - 5, h - 5]);
       let sr = 0, sg = 0, sb = 0;
       pts.forEach(([sx, sy]) => { const i = (sy * w + sx) * 4; sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; });
       const bgR = sr / pts.length, bgG = sg / pts.length, bgB = sb / pts.length;
-
       const bgM = new Uint8Array(w * h), vis = new Uint8Array(w * h), q = new Int32Array(w * h);
       let hd = 0, tl = 0;
-      const isBg = (idx) => {
-        const i = idx * 4;
-        if (d[i + 3] < 20) return true;
-        return Math.hypot(d[i] - bgR, d[i + 1] - bgG, d[i + 2] - bgB) < 40;
-      };
-
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const idx = y * w + x;
-          if (y < topCut || y >= botCut) { bgM[idx] = 1; vis[idx] = 1; }
-          else if ((x === 0 || x === w - 1 || y === topCut || y === botCut - 1) && !vis[idx] && isBg(idx)) {
-            vis[idx] = 1; bgM[idx] = 1; q[tl++] = idx;
-          }
-        }
+      const isBg = (idx) => { const i = idx * 4; return d[i + 3] < 20 || Math.hypot(d[i] - bgR, d[i + 1] - bgG, d[i + 2] - bgB) < 40; };
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const idx = y * w + x;
+        if (y < topCut || y >= botCut) { bgM[idx] = 1; vis[idx] = 1; }
+        else if ((x === 0 || x === w - 1 || y === topCut || y === botCut - 1) && !vis[idx] && isBg(idx)) { vis[idx] = 1; bgM[idx] = 1; q[tl++] = idx; }
       }
-
       const dirs = [-1, 1, -w, w];
       while (hd < tl) {
         const cur = q[hd++], cx = cur % w;
         for (let k = 0; k < 4; k++) {
           const nxt = cur + dirs[k];
-          if (nxt >= 0 && nxt < w * h && Math.abs((nxt % w) - cx) <= 1 && !vis[nxt] && isBg(nxt)) {
-            vis[nxt] = 1; bgM[nxt] = 1; q[tl++] = nxt;
-          }
+          if (nxt >= 0 && nxt < w * h && Math.abs((nxt % w) - cx) <= 1 && !vis[nxt] && isBg(nxt)) { vis[nxt] = 1; bgM[nxt] = 1; q[tl++] = nxt; }
         }
       }
-
-      const comp = new Int32Array(w * h);
-      let cc = 0, bc = 0, bs = -1;
+      const comp = new Int32Array(w * h); let cc = 0, bc = 0, bs = -1;
       for (let idx = 0; idx < w * h; idx++) {
         if (bgM[idx] === 1 || comp[idx] !== 0) continue;
-        cc++;
-        let qh = 0, qt = 0, area = 0, sx = 0, sy = 0;
-        q[qt++] = idx; comp[idx] = cc;
+        cc++; let qh = 0, qt = 0, area = 0, sx = 0, sy = 0; q[qt++] = idx; comp[idx] = cc;
         while (qh < qt) {
-          const cur = q[qh++], cx = cur % w, cy = (cur - cx) / w;
-          area++; sx += cx; sy += cy;
+          const cur = q[qh++], cx = cur % w, cy = (cur - cx) / w; area++; sx += cx; sy += cy;
           for (let k = 0; k < 4; k++) {
             const nxt = cur + dirs[k];
-            if (nxt >= 0 && nxt < w * h && Math.abs((nxt % w) - cx) <= 1 && bgM[nxt] === 0 && comp[nxt] === 0) {
-              comp[nxt] = cc; q[qt++] = nxt;
-            }
+            if (nxt >= 0 && nxt < w * h && Math.abs((nxt % w) - cx) <= 1 && bgM[nxt] === 0 && comp[nxt] === 0) { comp[nxt] = cc; q[qt++] = nxt; }
           }
         }
         if (area >= 90) {
@@ -832,72 +819,47 @@
           if (sc > bs) { bs = sc; bc = cc; }
         }
       }
-
-      for (let idx = 0; idx < w * h; idx++) {
-        if (bc > 0 ? comp[idx] !== bc : bgM[idx] === 1) d[idx * 4 + 3] = 0;
-      }
+      for (let idx = 0; idx < w * h; idx++) if (bc > 0 ? comp[idx] !== bc : bgM[idx] === 1) d[idx * 4 + 3] = 0;
       ctx.putImageData(imgData, 0, 0);
       const tr = trimTransparentCanvas(work);
-      return {
-        dataUrl: compressDataUrlFromCanvas(tr, 740),
-        color: extractDominantColorFromCanvas(tr),
-        aspect: tr.width / Math.max(1, tr.height)
-      };
+      return { dataUrl: compressDataUrlFromCanvas(tr, 720), color: extractDominantColorFromCanvas(tr), aspect: tr.width / Math.max(1, tr.height) };
     }
 
-    // 5. AI 정밀 누끼 엔진
     async function runAiCutout(img) {
       const prep = document.createElement('canvas');
       const isTall = (img.naturalHeight / img.naturalWidth) > 1.45;
-      const sy = isTall ? Math.floor(img.naturalHeight * 0.13) : 0;
-      const sh = isTall ? Math.floor(img.naturalHeight * 0.58) : img.naturalHeight;
-      const sw = img.naturalWidth;
-      const s = Math.min(1, 880 / Math.max(sw, sh));
-      prep.width = Math.max(2, Math.round(sw * s));
-      prep.height = Math.max(2, Math.round(sh * s));
+      const sy = isTall ? Math.floor(img.naturalHeight * 0.13) : 0, sh = isTall ? Math.floor(img.naturalHeight * 0.58) : img.naturalHeight, sw = img.naturalWidth;
+      const s = Math.min(1, 860 / Math.max(sw, sh));
+      prep.width = Math.max(2, Math.round(sw * s)); prep.height = Math.max(2, Math.round(sh * s));
       prep.getContext('2d').drawImage(img, 0, sy, sw, sh, 0, 0, prep.width, prep.height);
       const blob = await new Promise(r => prep.toBlob(r, 'image/png'));
 
       if (!aiModuleCache) {
-        setAiLoading(true, 'AI 정밀 누끼 모델 준비 중...', '최초 1회 다운로드 후 캐시됩니다', 22);
+        setAiLoading(true, 'AI 정밀 누끼 모델 로딩 중...', '', 35);
         try { aiModuleCache = await import('https://esm.sh/@imgly/background-removal@1.4.5'); }
         catch (_) { aiModuleCache = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm'); }
       }
       const removeBg = aiModuleCache.removeBackground || aiModuleCache.default;
       if (typeof removeBg !== 'function') throw new Error('AI unavailable');
 
-      setAiLoading(true, '옷 윤곽 정밀 분리 중...', '배경과 소품을 깔끔하게 지우고 있어요', 48);
+      setAiLoading(true, 'AI 정밀 누끼 실행 중...', '', 65);
       const resBlob = await removeBg(blob, {
         model: 'small',
-        progress: (_, cur, tot) => {
-          if (tot > 0) {
-            const p = Math.min(92, Math.max(25, Math.round((cur / tot) * 100)));
-            setAiLoading(true, 'AI 정밀 누끼 실행 중...', `진행률 ${p}%`, p);
-          }
-        }
+        progress: (_, cur, tot) => { if (tot > 0) setAiLoading(true, 'AI 정밀 누끼 실행 중...', '', Math.min(94, Math.max(35, Math.round((cur / tot) * 100)))); }
       });
-
-      const url = URL.createObjectURL(resBlob);
-      const outImg = await loadImage(url);
-      URL.revokeObjectURL(url);
-
-      const c = document.createElement('canvas');
-      c.width = outImg.naturalWidth; c.height = outImg.naturalHeight;
+      setAiLoading(true, '윤곽선 다듬는 중...', '', 96);
+      const url = URL.createObjectURL(resBlob), outImg = await loadImage(url); URL.revokeObjectURL(url);
+      const c = document.createElement('canvas'); c.width = outImg.naturalWidth; c.height = outImg.naturalHeight;
       c.getContext('2d').drawImage(outImg, 0, 0);
       const tr = trimTransparentCanvas(c);
-      return {
-        dataUrl: compressDataUrlFromCanvas(tr, 740),
-        color: extractDominantColorFromCanvas(tr),
-        aspect: tr.width / Math.max(1, tr.height)
-      };
+      return { dataUrl: compressDataUrlFromCanvas(tr, 720), color: extractDominantColorFromCanvas(tr), aspect: tr.width / Math.max(1, tr.height) };
     }
 
     async function processGarmentImage(rawUrl, forceEngine = null) {
-      const img = await loadImage(rawUrl);
-      const eng = forceEngine || state.cutoutEngine;
+      const img = await loadImage(rawUrl), eng = forceEngine || state.cutoutEngine;
       if (eng === 'ai') {
         try {
-          setAiLoading(true, 'AI 정밀 누끼 시작...', '사진에서 옷을 찾고 있어요', 15);
+          setAiLoading(true, 'AI 정밀 누끼 시작...', '', 20);
           const r = await runAiCutout(img);
           setAiLoading(false);
           return r;
@@ -909,104 +871,147 @@
       return smartShoppingMallCutout(img);
     }
 
-    // 6. 스테이지 좌표 및 렌더링
+    // 4. 스테이지 & 해부학적 남/녀 인체 마네킹 렌더링
     function getStageMetrics() {
       const st = document.getElementById('stageCanvas');
       const stageW = st.clientWidth || Math.max(300, Math.min(window.innerWidth - 24, 420));
-      const stageH = st.clientHeight || 490;
+      const stageH = st.clientHeight || 510;
       const pxPerCm = (stageH * 0.84) / Math.max(140, state.body.height);
       return { stageW, stageH, centerX: stageW / 2, centerY: stageH / 2, pxPerCm };
     }
 
-    function getGarmentBoxGeometry(slot) {
+    function getGarmentBoxGeometry(slot, itemOverride = null) {
       const m = getStageMetrics();
-      const g = state.garments[slot];
+      const g = itemOverride || state.garments[slot];
 
       if (state.viewMode === 'board') {
-        const lay = VERTICAL_LAYOUT[slot];
+        const lay = VERTICAL_LAYOUT[slot] || VERTICAL_LAYOUT.acc;
         const sc = g.boardScale || 1.0;
         const overTop = (slot === 'outer' && state.outerStyle !== 'side');
-        const ex = overTop ? state.garments.top.boardX : g.boardX;
-        const ey = overTop ? (state.garments.top.boardY + 1.5) : g.boardY;
+        const ex = overTop ? state.garments.top2.boardX : g.boardX;
+        const ey = overTop ? (state.garments.top2.boardY + 1.5) : g.boardY;
 
         let boxH, boxW;
         if (g.fillMode === 'empty') {
           boxH = (lay.hPct / 100) * m.stageH;
           boxW = Math.min((lay.wPct / 100) * m.stageW, boxH * 1.65);
-          if (slot === 'hat' || slot === 'shoes') boxW = Math.max(boxW, Math.min(m.stageW * 0.26, 110));
+          if (slot === 'hat' || slot === 'shoes') boxW = Math.max(boxW, Math.min(m.stageW * 0.24, 102));
         } else if (g.fillMode === 'photo' && g.processedImage && g.naturalAspect) {
-          boxH = Math.max(36, (lay.hPct / 100) * m.stageH * sc * (overTop ? 1.24 : 1.14));
+          boxH = Math.max(32, (lay.hPct / 100) * m.stageH * sc * (overTop ? 1.24 : 1.14));
           boxW = boxH * g.naturalAspect;
           const maxW = m.stageW * (lay.isSide && !overTop ? 0.34 : 0.56) * sc;
           if (boxW > maxW) { boxW = maxW; boxH = boxW / g.naturalAspect; }
         } else {
-          boxH = Math.max(34, (lay.hPct / 100) * m.stageH * sc);
-          const ratio = (slot === 'hat' || slot === 'shoes') ? 1.45 : (slot === 'bottom' ? 0.68 : 0.92);
-          boxW = Math.max(34, boxH * ratio);
+          boxH = Math.max(30, (lay.hPct / 100) * m.stageH * sc);
+          const ratio = (slot === 'hat' || slot === 'shoes') ? 1.45 : (slot === 'bottom' || slot === 'socks' ? 0.65 : 0.92);
+          boxW = Math.max(30, boxH * ratio);
         }
-
-        return {
-          left: m.centerX + (ex / 100) * m.stageW - boxW / 2,
-          top: m.centerY + (ey / 100) * m.stageH - boxH / 2,
-          boxW, boxH, flipX: Boolean(g.flipX), m
-        };
+        return { left: m.centerX + (ex / 100) * m.stageW - boxW / 2, top: m.centerY + (ey / 100) * m.stageH - boxH / 2, boxW, boxH, flipX: Boolean(g.flipX), m };
       }
 
-      const p = m.pxPerCm, bodyH = state.body.height * p, topY = (m.stageH - bodyH) / 2;
-      const shY = topY + bodyH * 0.16, wY = topY + bodyH * (1 - state.body.legRatio / 100), fY = topY + bodyH;
+      const p = m.pxPerCm, bH = state.body.height * p, tY = (m.stageH - bH) / 2;
+      const shY = tY + bH * 0.165, wY = tY + bH * (1 - state.body.legRatio / 100), fY = tY + bH;
       let boxH = g.lengthCm * p, boxW = g.widthCm * p;
-      if (g.fillMode === 'photo' && g.naturalAspect) boxW = Math.max(boxW * 0.7, boxH * g.naturalAspect);
-      if (g.fillMode === 'empty') { boxH = Math.min(boxH, 72); boxW = Math.min(boxW, 92); }
+      if (g.fillMode === 'photo' && g.naturalAspect) boxW = Math.max(boxW * 0.72, boxH * g.naturalAspect);
+      if (g.fillMode === 'empty') { boxH = Math.min(boxH, 64); boxW = Math.min(boxW, 84); }
 
       let ax = m.centerX, ay = shY;
-      if (slot === 'hat') ay = topY - boxH * 0.14;
-      else if (slot === 'top') ay = shY - 3;
+      if (slot === 'hat') ay = tY - boxH * 0.14;
+      else if (slot === 'top1') ay = shY - 5;
+      else if (slot === 'top2') ay = shY - 2;
       else if (slot === 'outer') ay = shY - 5;
       else if (slot === 'bottom') ay = wY - 4;
+      else if (slot === 'socks') ay = fY - boxH * 0.96;
       else if (slot === 'shoes') ay = fY - boxH * 0.85;
       else if (slot === 'bag') { ax = m.centerX - (state.body.shoulder * p * 0.85); ay = wY - boxH * 0.25; }
+      else if (slot === 'acc') { ay = shY + boxH * 0.1; }
 
       return { left: ax - boxW / 2 + (g.offsetXCm || 0) * p, top: ay + (g.offsetYCm || 0) * p, boxW, boxH, flipX: Boolean(g.flipX), m };
     }
 
+    // 해부학적 인체 비율(7.8등신) 남/녀 마네킹 + 여성 가슴/골반 곡선 반영
     function renderMannequin() {
       const layer = document.getElementById('mannequinLayer'), hg = document.getElementById('headGuide'), m = getStageMetrics();
       if (state.viewMode === 'board') {
         layer.classList.add('hidden');
         hg.classList.toggle('hidden', !state.showEmptySlots);
-        const hs = Math.max(36, Math.min(48, m.stageH * 0.085));
+        const hs = Math.max(34, Math.min(44, m.stageH * 0.08));
         hg.style.width = `${hs}px`; hg.style.height = `${hs}px`;
-        hg.style.left = `${m.centerX - hs / 2}px`;
-        hg.style.top = `${m.centerY - m.stageH * 0.285 - hs / 2}px`;
+        hg.style.left = `${m.centerX - hs / 2}px`; hg.style.top = `${m.centerY - m.stageH * 0.295 - hs / 2}px`;
         return;
       }
-      hg.classList.add('hidden');
-      layer.classList.remove('hidden');
+      hg.classList.add('hidden'); layer.classList.remove('hidden');
 
       const svg = document.getElementById('mannequinSvg'), p = m.pxPerCm, bH = state.body.height * p, tY = (m.stageH - bH) / 2, cx = m.centerX;
-      const bs = state.body.build / 100, hRx = bH * 0.048 * Math.sqrt(bs), hRy = bH * 0.062, nY = tY + hRy * 2, sY = nY + bH * 0.032;
-      const sH = (state.body.shoulder * p) / 2, wY = tY + bH * (1 - state.body.legRatio / 100), hipY = wY + bH * 0.085, cY = hipY + bH * 0.032, fY = tY + bH;
-      const wH = sH * 0.66 * bs, hipH = sH * 0.80 * bs, aW = Math.max(9, sH * 0.26 * bs), lW = Math.max(8, hipH * 0.22), wrY = hipY + bH * 0.07;
+      const isFem = state.body.gender === 'female';
+      const bs = state.body.build / 100;
+      const bustScale = isFem ? (state.body.bust / 100) : 1.0;
+      const hipScale = isFem ? (state.body.hip / 100) : 0.92;
+
+      const headRy = bH * 0.062, headRx = headRy * (isFem ? 0.74 : 0.80);
+      const neckY = tY + headRy * 1.92, neckW = headRx * (isFem ? 0.42 : 0.54);
+      const shY = neckY + bH * 0.036, shHalf = (state.body.shoulder * p) / 2;
+      const chestY = shY + bH * 0.085, waistY = tY + bH * (1 - state.body.legRatio / 100);
+      const hipY = waistY + bH * 0.088, crotchY = hipY + bH * 0.036, kneeY = crotchY + (tY + bH - crotchY) * 0.52, footY = tY + bH;
+
+      const chestHalf = shHalf * (isFem ? 0.76 * bustScale : 0.84) * Math.sqrt(bs);
+      const waistHalf = shHalf * (isFem ? 0.56 : 0.72) * bs;
+      const hipHalf = shHalf * (isFem ? 0.84 * hipScale : 0.78) * Math.sqrt(bs);
+      const thighW = hipHalf * (isFem ? 0.46 : 0.44), calfW = thighW * 0.64, ankleW = calfW * 0.55;
+      const armTopW = Math.max(8, shHalf * (isFem ? 0.21 : 0.26) * Math.sqrt(bs)), wristW = armTopW * 0.56, elbowY = shY + bH * 0.145, wristY = hipY + bH * 0.04;
       const tn = SKIN_TONES.find(t => t.id === state.body.skinTone) || SKIN_TONES[0];
 
       svg.setAttribute('viewBox', `0 0 ${m.stageW} ${m.stageH}`);
       svg.innerHTML = `
-        <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="${tn.shade}"/><stop offset="50%" stop-color="${tn.base}"/><stop offset="100%" stop-color="${tn.shade}"/>
-        </linearGradient></defs>
-        <ellipse cx="${cx}" cy="${fY + 4}" rx="${hipH * 1.15}" ry="7" fill="rgba(24,24,27,0.08)"/>
-        <rect x="${cx - hRx * 0.44}" y="${nY - 4}" width="${hRx * 0.88}" height="${sY - nY + 10}" rx="6" fill="url(#bg)"/>
-        <ellipse cx="${cx}" cy="${tY + hRy}" rx="${hRx}" ry="${hRy}" fill="url(#bg)"/>
-        <path d="M ${cx - sH + 2} ${sY + 2} Q ${cx - sH - aW * 0.7} ${sY + bH * 0.14}, ${cx - sH - aW * 0.45} ${wrY} L ${cx - sH + aW * 0.35} ${wrY} Q ${cx - sH + aW * 0.2} ${sY + bH * 0.14}, ${cx - sH + aW * 0.75} ${sY + 18} Z" fill="url(#bg)"/>
-        <path d="M ${cx + sH - 2} ${sY + 2} Q ${cx + sH + aW * 0.7} ${sY + bH * 0.14}, ${cx + sH + aW * 0.45} ${wrY} L ${cx + sH - aW * 0.35} ${wrY} Q ${cx + sH - aW * 0.2} ${sY + bH * 0.14}, ${cx + sH - aW * 0.75} ${sY + 18} Z" fill="url(#bg)"/>
-        <path d="M ${cx - sH} ${sY + 3} Q ${cx} ${sY - 6}, ${cx + sH} ${sY + 3} L ${cx + wH} ${wY} Q ${cx + hipH * 1.05} ${hipY - 6}, ${cx + hipH} ${hipY + 4} L ${cx + hipH * 0.56 + lW} ${fY} L ${cx + hipH * 0.56 - lW} ${fY} L ${cx + 4} ${cY} L ${cx - 4} ${cY} L ${cx - hipH * 0.56 + lW} ${fY} L ${cx - hipH * 0.56 - lW} ${fY} L ${cx - hipH} ${hipY + 4} Q ${cx - hipH * 1.05} ${hipY - 6}, ${cx - wH} ${wY} Z" fill="url(#bg)"/>
+        <defs>
+          <linearGradient id="bodySkin" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="${tn.shade}"/><stop offset="32%" stop-color="${tn.base}"/><stop offset="68%" stop-color="${tn.base}"/><stop offset="100%" stop-color="${tn.shade}"/>
+          </linearGradient>
+          <radialGradient id="bustShade" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="${tn.base}" stop-opacity="0.9"/><stop offset="100%" stop-color="${tn.shade}" stop-opacity="0.45"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="${cx}" cy="${footY + 4}" rx="${hipHalf * 1.15}" ry="6" fill="rgba(24,24,27,0.08)"/>
+        <!-- 목 & 승모근 -->
+        <path d="M ${cx - neckW} ${neckY} L ${cx + neckW} ${neckY} L ${cx + shHalf * 0.65} ${shY} L ${cx - shHalf * 0.65} ${shY} Z" fill="url(#bodySkin)"/>
+        <!-- 두상 (턱선 계란형) -->
+        <path d="M ${cx - headRx} ${tY + headRy * 0.85} C ${cx - headRx} ${tY}, ${cx + headRx} ${tY}, ${cx + headRx} ${tY + headRy * 0.85} C ${cx + headRx} ${tY + headRy * 1.65}, ${cx + headRx * 0.45} ${tY + headRy * 2}, ${cx} ${tY + headRy * 2} C ${cx - headRx * 0.45} ${tY + headRy * 2}, ${cx - headRx} ${tY + headRy * 1.65}, ${cx - headRx} ${tY + headRy * 0.85} Z" fill="url(#bodySkin)"/>
+        <!-- 왼팔/오른팔 해부학적 곡선 -->
+        <path d="M ${cx - shHalf + 1} ${shY + 3} Q ${cx - shHalf - armTopW * 0.65} ${elbowY}, ${cx - shHalf - wristW * 0.5} ${wristY} L ${cx - shHalf + wristW * 0.45} ${wristY} Q ${cx - shHalf + armTopW * 0.15} ${elbowY}, ${cx - shHalf + armTopW * 0.72} ${shY + 20} Z" fill="url(#bodySkin)"/>
+        <path d="M ${cx + shHalf - 1} ${shY + 3} Q ${cx + shHalf + armTopW * 0.65} ${elbowY}, ${cx + shHalf + wristW * 0.5} ${wristY} L ${cx + shHalf - wristW * 0.45} ${wristY} Q ${cx + shHalf - armTopW * 0.15} ${elbowY}, ${cx + shHalf - armTopW * 0.72} ${shY + 20} Z" fill="url(#bodySkin)"/>
+        <!-- 상체 + 골반 + 허벅지·종아리·발목 실루엣 -->
+        <path d="
+          M ${cx - shHalf} ${shY + 3}
+          Q ${cx} ${shY - 4}, ${cx + shHalf} ${shY + 3}
+          C ${cx + shHalf * 0.96} ${chestY - 6}, ${cx + chestHalf} ${chestY + 8}, ${cx + waistHalf} ${waistY}
+          C ${cx + waistHalf * 1.04} ${waistY + (hipY - waistY) * 0.45}, ${cx + hipHalf * 1.04} ${hipY - 6}, ${cx + hipHalf} ${hipY + 6}
+          Q ${cx + hipHalf * 0.94} ${kneeY - 12}, ${cx + hipHalf * 0.54 + calfW * 0.52} ${kneeY}
+          Q ${cx + hipHalf * 0.54 + calfW * 0.58} ${kneeY + (footY - kneeY) * 0.35}, ${cx + hipHalf * 0.52 + ankleW * 0.5} ${footY}
+          L ${cx + hipHalf * 0.52 - ankleW * 0.5} ${footY}
+          Q ${cx + hipHalf * 0.50 - calfW * 0.45} ${kneeY + (footY - kneeY) * 0.35}, ${cx + hipHalf * 0.52 - calfW * 0.48} ${kneeY}
+          L ${cx + 3.5} ${crotchY} L ${cx - 3.5} ${crotchY}
+          L ${cx - hipHalf * 0.52 + calfW * 0.48} ${kneeY}
+          Q ${cx - hipHalf * 0.50 + calfW * 0.45} ${kneeY + (footY - kneeY) * 0.35}, ${cx - hipHalf * 0.52 + ankleW * 0.5} ${footY}
+          L ${cx - hipHalf * 0.52 - ankleW * 0.5} ${footY}
+          Q ${cx - hipHalf * 0.54 - calfW * 0.58} ${kneeY + (footY - kneeY) * 0.35}, ${cx - hipHalf * 0.54 - calfW * 0.52} ${kneeY}
+          Q ${cx - hipHalf * 0.94} ${kneeY - 12}, ${cx - hipHalf} ${hipY + 6}
+          C ${cx - hipHalf * 1.04} ${hipY - 6}, ${cx - waistHalf * 1.04} ${waistY + (hipY - waistY) * 0.45}, ${cx - waistHalf} ${waistY}
+          C ${cx - chestHalf} ${chestY + 8}, ${cx - shHalf * 0.96} ${chestY - 6}, ${cx - shHalf} ${shY + 3} Z
+        " fill="url(#bodySkin)"/>
+        ${isFem ? `
+          <ellipse cx="${cx - chestHalf * 0.46}" cy="${chestY + 4}" rx="${chestHalf * 0.36 * bustScale}" ry="${bH * 0.032 * bustScale}" fill="url(#bustShade)"/>
+          <ellipse cx="${cx + chestHalf * 0.46}" cy="${chestY + 4}" rx="${chestHalf * 0.36 * bustScale}" ry="${bH * 0.032 * bustScale}" fill="url(#bustShade)"/>
+        ` : `
+          <path d="M ${cx - chestHalf * 0.78} ${chestY + 8} Q ${cx - chestHalf * 0.35} ${chestY + 13}, ${cx - 2} ${chestY + 8} M ${cx + 2} ${chestY + 8} Q ${cx + chestHalf * 0.35} ${chestY + 13}, ${cx + chestHalf * 0.78} ${chestY + 8}" stroke="${tn.shade}" stroke-width="1.4" fill="none" opacity="0.6"/>
+        `}
       `;
     }
 
     function buildGarmentSvg(slot, g) {
       const c = g.color || '#18181b';
       if (slot === 'hat') return `<svg viewBox="0 0 120 80" class="w-full h-full"><path d="M22 52 C22 18, 98 18, 98 52 Z" fill="${c}"/><ellipse cx="60" cy="54" rx="52" ry="12" fill="${c}" opacity="0.92"/></svg>`;
-      if (slot === 'top') return `<svg viewBox="0 0 120 130" class="w-full h-full"><path d="M36 10 L48 16 Q60 22 72 16 L84 10 L114 34 L100 54 L88 46 L88 122 L32 122 L32 46 L20 54 L6 34 Z" fill="${c}"/></svg>`;
+      if (slot === 'top1') return `<svg viewBox="0 0 120 135" class="w-full h-full"><path d="M38 8 L50 18 L60 12 L70 18 L82 8 L112 32 L98 50 L86 42 L86 128 L34 128 L34 42 L22 50 L8 32 Z" fill="${c}" stroke="#d6d3cd" stroke-width="1.5"/></svg>`;
+      if (slot === 'top2') return `<svg viewBox="0 0 120 130" class="w-full h-full"><path d="M36 12 L48 20 Q60 26 72 20 L84 12 L114 34 L100 54 L88 46 L88 118 L32 118 L32 46 L20 54 L6 34 Z" fill="${c}"/></svg>`;
       if (slot === 'outer') {
         const op = state.viewMode === 'mannequin' ? state.outerOpen : (state.outerStyle === 'open');
         return op
@@ -1014,22 +1019,32 @@
           : `<svg viewBox="0 0 130 155" class="w-full h-full"><path d="M34 10 L65 24 L96 10 L124 38 L112 60 L102 52 L102 148 L28 148 L28 52 L18 60 L6 38 Z" fill="${c}"/></svg>`;
       }
       if (slot === 'bottom') return `<svg viewBox="0 0 100 150" class="w-full h-full"><path d="M18 6 L82 6 L90 144 L58 144 L50 56 L42 144 L10 144 Z" fill="${c}"/></svg>`;
+      if (slot === 'socks') return `<svg viewBox="0 0 100 140" class="w-full h-full"><path d="M24 8 L44 8 L42 128 L22 128 Z M56 8 L76 8 L78 128 L58 128 Z" fill="${c}" opacity="0.88"/></svg>`;
       if (slot === 'shoes') return `<svg viewBox="0 0 130 70" class="w-full h-full"><path d="M12 44 C14 26, 36 22, 46 32 L56 42 L56 54 L10 54 Z" fill="${c}"/><path d="M118 44 C116 26, 94 22, 84 32 L74 42 L74 54 L120 54 Z" fill="${c}"/></svg>`;
-      return `<svg viewBox="0 0 100 110" class="w-full h-full"><path d="M32 34 C32 10, 68 10, 68 34" fill="none" stroke="${c}" stroke-width="6"/><rect x="16" y="34" width="68" height="62" rx="10" fill="${c}"/></svg>`;
+      if (slot === 'bag') return `<svg viewBox="0 0 100 110" class="w-full h-full"><path d="M32 34 C32 10, 68 10, 68 34" fill="none" stroke="${c}" stroke-width="6"/><rect x="16" y="34" width="68" height="62" rx="10" fill="${c}"/></svg>`;
+      return `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="45" r="24" fill="none" stroke="${c}" stroke-width="4"/><circle cx="50" cy="70" r="6" fill="${c}"/></svg>`;
     }
 
     function renderGarments() {
       const box = document.getElementById('garmentsLayer');
       box.innerHTML = '';
+
+      // 360도 턴테이블 입체 각도 적용
+      const ang = state.viewMode === '3d' ? (state.turntableAngle || 0) : 0;
+      const rad = (ang * Math.PI) / 180;
+      const cosA = Math.cos(rad);
+      const scaleX3D = Math.max(0.18, Math.abs(cosA)) * (cosA < 0 ? -1 : 1);
+      box.style.transform = state.viewMode === '3d' ? `rotateY(${ang * 0.25}deg) scaleX(${scaleX3D})` : 'none';
+
       let ord = [...state.zOrder];
       if (state.viewMode === 'mannequin' && state.tuckIn) {
-        ord = ord.filter(s => s !== 'top' && s !== 'bottom');
-        ord.unshift('bottom'); ord.unshift('top');
+        ord = ord.filter(s => s !== 'top1' && s !== 'top2' && s !== 'bottom');
+        ord.unshift('bottom'); ord.unshift('top2'); ord.unshift('top1');
       }
 
       ord.forEach((slot, idx) => {
         const g = state.garments[slot];
-        if (g.fillMode === 'empty' && !state.showEmptySlots) return;
+        if (g.fillMode === 'empty' && (!state.showEmptySlots || state.viewMode === '3d')) return;
         const { left, top, boxW, boxH, flipX } = getGarmentBoxGeometry(slot);
         const el = document.createElement('div');
         el.style.left = `${left}px`; el.style.top = `${top}px`;
@@ -1037,11 +1052,11 @@
         el.style.zIndex = String(10 + idx);
 
         if (g.fillMode === 'empty') {
-          el.className = 'stage-item rounded-2xl border border-dashed border-stone-300 bg-white/60 hover:bg-white/95 flex flex-col items-center justify-center gap-0.5 cursor-pointer transition';
-          el.innerHTML = `<span class="text-base leading-none text-stone-400 font-light">+</span><span class="text-[11px] font-bold text-stone-500">${SLOT_NAMES[slot]}</span>`;
+          el.className = 'stage-item rounded-2xl border border-dashed border-stone-300 bg-white/60 hover:bg-white/95 flex flex-col items-center justify-center gap-0.5 cursor-pointer transition px-1 text-center';
+          el.innerHTML = `<span class="text-sm leading-none text-stone-400 font-light">+</span><span class="text-[10px] font-bold text-stone-500 leading-tight">${SLOT_NAMES[slot]}</span>`;
           el.addEventListener('click', (e) => { e.stopPropagation(); selectSlot(slot, false); triggerPhotoUpload(slot); });
         } else {
-          const isSel = state.stageSelectedSlot === slot;
+          const isSel = state.stageSelectedSlot === slot && !state.selectedAccId;
           el.className = `stage-item garment-shadow ${isSel ? 'is-selected' : ''}`;
           el.style.cursor = 'grab';
           const fl = flipX ? 'scaleX(-1)' : '';
@@ -1065,24 +1080,39 @@
             html = `<div style="opacity:${al};transform:${fl};" class="w-full h-full pointer-events-none">${buildGarmentSvg(slot, g)}</div>`;
           }
 
-          if (isSel) {
-            html += `<div class="resize-handle" data-handle="resize"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19h4m0 0v-4m0 4L9 9m0 0H5m0 0v4"/></svg></div>`;
-          }
+          if (isSel) html += `<div class="resize-handle" data-handle="resize"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19h4m0 0v-4m0 4L9 9m0 0H5m0 0v4"/></svg></div>`;
           el.innerHTML = html;
-          attachStageDragHandlers(el, slot);
+          attachStageDragHandlers(el, slot, null);
         }
         box.appendChild(el);
       });
 
+      // 추가 악세서리 다중 레이어 렌더링
+      state.extraAccessories.forEach((acc, aIdx) => {
+        const { left, top, boxW, boxH, flipX } = getGarmentBoxGeometry('acc', acc);
+        const el = document.createElement('div');
+        el.style.left = `${left}px`; el.style.top = `${top}px`;
+        el.style.width = `${boxW}px`; el.style.height = `${boxH}px`;
+        el.style.zIndex = String(25 + aIdx);
+        const isSel = state.selectedAccId === acc.id;
+        el.className = `stage-item garment-shadow ${isSel ? 'is-selected' : ''}`;
+        el.style.cursor = 'grab';
+        el.innerHTML = `<img src="${acc.processedImage}" draggable="false" style="transform:${flipX ? 'scaleX(-1)' : ''};" class="w-full h-full object-contain pointer-events-none"/>` +
+          (isSel ? `<div class="resize-handle" data-handle="resize"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19h4m0 0v-4m0 4L9 9m0 0H5m0 0v4"/></svg></div>` : '');
+        attachStageDragHandlers(el, 'acc', acc);
+        box.appendChild(el);
+      });
+
+      // 플로팅 툴바 업데이트
       const qBar = document.getElementById('stageQuickBar');
       const sel = state.stageSelectedSlot;
-      const hasSel = sel && state.garments[sel].fillMode !== 'empty';
+      const hasSel = (sel && state.garments[sel].fillMode !== 'empty') || Boolean(state.selectedAccId);
       qBar.classList.toggle('hidden', !hasSel);
       if (hasSel) {
-        document.getElementById('quickBarLabel').textContent = SLOT_NAMES[sel];
-        document.getElementById('btnQuickCutout').classList.toggle('hidden', state.garments[sel].fillMode !== 'photo');
+        document.getElementById('quickBarLabel').textContent = state.selectedAccId ? '추가 악세서리' : SLOT_NAMES[sel];
+        document.getElementById('btnQuickCutout').classList.toggle('hidden', Boolean(state.selectedAccId) || state.garments[sel].fillMode !== 'photo');
         const qOut = document.getElementById('btnQuickOuterStyle');
-        const showOut = (sel === 'outer' && state.viewMode === 'board');
+        const showOut = (!state.selectedAccId && sel === 'outer' && state.viewMode === 'board');
         qOut.classList.toggle('hidden', !showOut);
         if (showOut) qOut.textContent = { side: '앞섬 열기', open: '반만 걸치기', half: '전체 덮기', closed: '옆배치' }[state.outerStyle];
       }
@@ -1097,19 +1127,20 @@
         : `<span class="text-stone-400 text-[11px]">옷을 올리면 색감 조합이 표시돼요</span>`;
     }
 
-    function attachStageDragHandlers(el, slot) {
+    function attachStageDragHandlers(el, slot, accObj = null) {
       let mode = null, sx = 0, sy = 0, orig = null;
       el.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         mode = e.target.closest('[data-handle="resize"]') ? 'resize' : 'move';
         sx = e.clientX; sy = e.clientY;
-        selectSlot(slot, true);
+        if (accObj) { state.activeSlot = 'acc'; state.selectedAccId = accObj.id; state.stageSelectedSlot = 'acc'; syncControlsUI(); renderGarments(); }
+        else { state.selectedAccId = null; selectSlot(slot, true); }
         el.setPointerCapture(e.pointerId);
-        const g = state.garments[slot], r = el.getBoundingClientRect();
-        const over = (slot === 'outer' && state.outerStyle !== 'side');
+        const g = accObj || state.garments[slot], r = el.getBoundingClientRect();
+        const over = (!accObj && slot === 'outer' && state.outerStyle !== 'side');
         orig = {
-          boardX: over ? state.garments.top.boardX : g.boardX,
-          boardY: over ? (state.garments.top.boardY + 1.5) : g.boardY,
+          boardX: over ? state.garments.top2.boardX : g.boardX,
+          boardY: over ? (state.garments.top2.boardY + 1.5) : g.boardY,
           boardScale: g.boardScale || 1.0, offsetXCm: g.offsetXCm || 0, offsetYCm: g.offsetYCm || 0,
           lengthCm: g.lengthCm, widthCm: g.widthCm,
           cx: r.left + r.width / 2, cy: r.top + r.height / 2,
@@ -1118,10 +1149,10 @@
       });
       el.addEventListener('pointermove', (e) => {
         if (!mode || !orig) return;
-        const m = getStageMetrics(), g = state.garments[slot];
+        const m = getStageMetrics(), g = accObj || state.garments[slot];
         if (mode === 'move') {
-          if (state.viewMode === 'board') {
-            if (slot === 'outer' && state.outerStyle !== 'side' && Math.hypot(e.clientX - sx, e.clientY - sy) > 28) {
+          if (state.viewMode === 'board' || state.viewMode === '3d') {
+            if (!accObj && slot === 'outer' && state.outerStyle !== 'side' && Math.hypot(e.clientX - sx, e.clientY - sy) > 28) {
               state.outerStyle = 'side'; syncControlsUI();
             }
             g.boardX = Math.max(-46, Math.min(46, orig.boardX + ((e.clientX - sx) / m.stageW) * 100));
@@ -1131,14 +1162,14 @@
             g.offsetYCm = orig.offsetYCm + (e.clientY - sy) / m.pxPerCm;
           }
         } else {
-          const rat = Math.max(0.45, Math.min(2.2, Math.hypot(e.clientX - orig.cx, e.clientY - orig.cy) / orig.dist));
-          if (state.viewMode === 'board') {
-            g.boardScale = Math.max(0.5, Math.min(1.75, orig.boardScale * rat));
+          const rat = Math.max(0.4, Math.min(2.3, Math.hypot(e.clientX - orig.cx, e.clientY - orig.cy) / orig.dist));
+          if (state.viewMode === 'board' || state.viewMode === '3d') {
+            g.boardScale = Math.max(0.35, Math.min(1.85, orig.boardScale * rat));
             document.getElementById('rangeBoardScale').value = Math.round(g.boardScale * 100);
             document.getElementById('valBoardScale').textContent = `${Math.round(g.boardScale * 100)}%`;
           } else {
-            g.lengthCm = Math.max(12, Math.min(138, Math.round(orig.lengthCm * rat)));
-            g.widthCm = Math.max(14, Math.min(90, Math.round(orig.widthCm * rat)));
+            g.lengthCm = Math.max(10, Math.min(140, Math.round(orig.lengthCm * rat)));
+            g.widthCm = Math.max(10, Math.min(92, Math.round(orig.widthCm * rat)));
           }
         }
         renderGarments();
@@ -1147,23 +1178,27 @@
       el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
     }
 
-    // 7. UI 컨트롤 동기화
+    // 5. UI 동기화
     function selectSlot(slot, sel = false) {
       state.activeSlot = slot;
+      if (slot !== 'acc') state.selectedAccId = null;
       if (sel && state.garments[slot].fillMode !== 'empty') state.stageSelectedSlot = slot;
       syncControlsUI(); renderGarments();
     }
 
     function syncControlsUI() {
-      const isB = state.viewMode === 'board';
-      document.getElementById('btnModeBoard').className = `px-3 py-1.5 rounded-lg text-[11px] ${isB ? 'font-bold bg-ink text-white' : 'font-semibold text-stone-600'}`;
-      document.getElementById('btnModeMannequin').className = `px-3 py-1.5 rounded-lg text-[11px] ${!isB ? 'font-bold bg-ink text-white' : 'font-semibold text-stone-600'}`;
-      document.getElementById('boardQuickTools').classList.toggle('hidden', !isB);
-      document.getElementById('mannequinQuickTools').classList.toggle('hidden', isB);
+      const vm = state.viewMode;
+      document.getElementById('btnModeBoard').className = `px-2.5 py-1.5 rounded-lg text-[11px] ${vm === 'board' ? 'font-bold bg-ink text-white' : 'font-semibold text-stone-600'}`;
+      document.getElementById('btnModeMannequin').className = `px-2.5 py-1.5 rounded-lg text-[11px] ${vm === 'mannequin' ? 'font-bold bg-ink text-white' : 'font-semibold text-stone-600'}`;
+      document.getElementById('btnMode3D').className = `px-2.5 py-1.5 rounded-lg text-[11px] ${vm === '3d' ? 'font-bold bg-indigo-600 text-white' : 'font-semibold text-indigo-600'}`;
+
+      document.getElementById('boardQuickTools').classList.toggle('hidden', vm !== 'board');
+      document.getElementById('mannequinQuickTools').classList.toggle('hidden', vm !== 'mannequin');
+      document.getElementById('turntableControlBar').classList.toggle('hidden', vm !== '3d');
 
       const ob = document.getElementById('btnOuterLayerMode');
       ob.textContent = { side: '아우터: 옆배치', open: '아우터: 앞섬 열기', half: '아우터: 반만 걸치기', closed: '아우터: 전체 덮기' }[state.outerStyle];
-      ob.className = `px-2.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap ${state.outerStyle !== 'side' ? 'bg-ink text-white' : 'text-stone-600'}`;
+      ob.className = `px-2 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap ${state.outerStyle !== 'side' ? 'bg-ink text-white' : 'text-stone-600'}`;
 
       const eb = document.getElementById('btnToggleEmptySlots');
       eb.textContent = state.showEmptySlots ? '빈칸 표시' : '빈칸 숨김';
@@ -1173,18 +1208,42 @@
       document.getElementById('btnToggleOuterOpen').textContent = state.outerOpen ? '아우터 오픈' : '아우터 잠금';
 
       const grid = document.getElementById('slotSelectorGrid');
-      grid.innerHTML = SLOTS.map(s => `
-        <button data-slot-btn="${s}" class="relative py-2 px-1 rounded-xl border text-center flex flex-col items-center justify-center ${state.activeSlot === s ? 'border-ink bg-ink text-white' : 'border-stone-200 bg-white text-stone-600'}">
-          ${state.garments[s].fillMode !== 'empty' ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 absolute top-1.5 right-1.5"></span>' : ''}
-          <span class="text-[11px] font-bold">${SLOT_NAMES[s]}</span>
-        </button>`).join('');
+      grid.innerHTML = SLOTS.map(s => {
+        const has = state.garments[s].fillMode !== 'empty' || (s === 'acc' && state.extraAccessories.length > 0);
+        return `<button data-slot-btn="${s}" class="relative py-1.5 px-1 rounded-xl border text-center flex flex-col items-center justify-center ${state.activeSlot === s ? 'border-ink bg-ink text-white' : 'border-stone-200 bg-white text-stone-600'}">
+          ${has ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 absolute top-1 right-1"></span>' : ''}
+          <span class="text-[10px] font-bold leading-tight">${SLOT_NAMES[s]}</span>
+        </button>`;
+      }).join('');
       grid.querySelectorAll('[data-slot-btn]').forEach(b => b.addEventListener('click', () => selectSlot(b.dataset.slotBtn, true)));
 
-      const slot = state.activeSlot, g = state.garments[slot];
+      const slot = state.activeSlot, g = state.selectedAccId ? (state.extraAccessories.find(x => x.id === state.selectedAccId) || state.garments[slot]) : state.garments[slot];
       document.getElementById('activeSlotTitle').textContent = SLOT_NAMES[slot];
       const st = document.getElementById('activeSlotStatus');
       st.textContent = g.fillMode === 'photo' ? '사진 적용됨' : (g.fillMode === 'illustration' ? '기본 실루엣' : '비어있음');
       st.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${g.fillMode !== 'empty' ? 'bg-emerald-100 text-emerald-700' : 'bg-stone-200/70 text-stone-500'}`;
+
+      document.getElementById('topLayerGuideBox').classList.toggle('hidden', !['top1', 'top2', 'outer'].includes(slot));
+      document.getElementById('accessoryMultiBox').classList.toggle('hidden', slot !== 'acc');
+      if (slot === 'acc') {
+        const list = document.getElementById('accessoryItemsList');
+        const allAcc = [...(state.garments.acc.fillMode !== 'empty' ? [{ id: 'main_acc', label: '기본 악세서리' }] : []), ...state.extraAccessories.map((a, i) => ({ id: a.id, label: `추가 ${i + 1}` }))];
+        list.innerHTML = allAcc.length
+          ? allAcc.map(a => `<div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-amber-300 text-[10px] font-bold text-ink">
+              <button data-selacc="${a.id}">${a.label}</button>
+              ${a.id !== 'main_acc' ? `<button data-delacc="${a.id}" class="text-red-500 ml-1">✕</button>` : ''}
+            </div>`).join('')
+          : `<span class="text-[10px] text-amber-700">목걸이·벨트·안경 등 여러 개를 동시에 얹을 수 있어요</span>`;
+        list.querySelectorAll('[data-selacc]').forEach(b => b.addEventListener('click', () => {
+          state.selectedAccId = b.dataset.selacc === 'main_acc' ? null : b.dataset.selacc;
+          state.stageSelectedSlot = 'acc'; renderGarments(); syncControlsUI();
+        }));
+        list.querySelectorAll('[data-delacc]').forEach(b => b.addEventListener('click', () => {
+          state.extraAccessories = state.extraAccessories.filter(x => x.id !== b.dataset.delacc);
+          if (state.selectedAccId === b.dataset.delacc) state.selectedAccId = null;
+          renderGarments(); syncControlsUI();
+        }));
+      }
 
       document.getElementById('btnEmptySlot').classList.toggle('hidden', g.fillMode === 'empty');
       document.getElementById('photoControlsBox').classList.toggle('hidden', g.fillMode !== 'photo');
@@ -1218,6 +1277,7 @@
         document.getElementById('valOuterOpacity').textContent = `${state.outerOpacity}%`;
       }
 
+      const isB = (vm !== 'mannequin');
       document.getElementById('boardScaleWrap').classList.toggle('hidden', !isB);
       document.getElementById('mannequinCmWrap').classList.toggle('hidden', isB);
       const pct = Math.round((g.boardScale || 1) * 100);
@@ -1246,12 +1306,21 @@
         }));
       }
 
+      // 체형 마네킹 남/녀 UI
+      const isFem = state.body.gender === 'female';
+      document.getElementById('btnGenderFemale').className = `px-3 py-1.5 rounded-lg text-[11px] ${isFem ? 'font-bold bg-ink text-white' : 'font-semibold text-stone-600'}`;
+      document.getElementById('btnGenderMale').className = `px-3 py-1.5 rounded-lg text-[11px] ${!isFem ? 'font-bold bg-ink text-white' : 'font-semibold text-stone-600'}`;
+      document.getElementById('femaleCurveControls').classList.toggle('hidden', !isFem);
       document.getElementById('rangeBodyHeight').value = state.body.height;
       document.getElementById('valBodyHeight').textContent = `${state.body.height} cm`;
       document.getElementById('rangeBodyShoulder').value = state.body.shoulder;
       document.getElementById('valBodyShoulder').textContent = `${state.body.shoulder} cm`;
       document.getElementById('rangeBodyBuild').value = state.body.build;
       document.getElementById('valBodyBuild').textContent = state.body.build < 94 ? '슬림' : (state.body.build > 108 ? '여유' : '보통');
+      document.getElementById('rangeBodyBust').value = state.body.bust || 100;
+      document.getElementById('valBodyBust').textContent = `${state.body.bust || 100}%`;
+      document.getElementById('rangeBodyHip').value = state.body.hip || 100;
+      document.getElementById('valBodyHip').textContent = `${state.body.hip || 100}%`;
       document.getElementById('rangeBodyLegs').value = state.body.legRatio;
       document.getElementById('valBodyLegs').textContent = `${state.body.legRatio}%`;
       document.getElementById('wardrobeCountBadge').textContent = state.wardrobe.length;
@@ -1312,6 +1381,83 @@
       if (!silent) showToast(`${SLOT_NAMES[slot]}을(를) 내 옷장에 저장했어요!`);
     }
 
+    // 6. 순수 코디(옷만 보이기) 이미지 렌더링 & 저장된 코디 탭
+    async function renderLookToCanvas(sf = 2, clothesOnly = false) {
+      const m = getStageMetrics(), out = document.getElementById('exportCanvas');
+      out.width = Math.round(m.stageW * sf); out.height = Math.round(m.stageH * sf);
+      const ctx = out.getContext('2d'); ctx.save(); ctx.scale(sf, sf);
+
+      if (!clothesOnly) {
+        ctx.fillStyle = { white: '#ffffff', ivory: '#f9f7f2', coolgray: '#eff1f4', linen: '#f4efe6', grid: '#fafaf8' }[state.backdrop] || '#f9f7f2';
+        ctx.fillRect(0, 0, m.stageW, m.stageH);
+        if (state.viewMode === 'mannequin') {
+          const b = new Blob([new XMLSerializer().serializeToString(document.getElementById('mannequinSvg'))], { type: 'image/svg+xml;charset=utf-8' });
+          const u = URL.createObjectURL(b);
+          try { ctx.drawImage(await loadImage(u), 0, 0, m.stageW, m.stageH); } finally { URL.revokeObjectURL(u); }
+        }
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, m.stageW, m.stageH);
+      }
+
+      let ord = [...state.zOrder];
+      if (state.viewMode === 'mannequin' && state.tuckIn) {
+        ord = ord.filter(s => s !== 'top1' && s !== 'top2' && s !== 'bottom');
+        ord.unshift('bottom'); ord.unshift('top2'); ord.unshift('top1');
+      }
+
+      for (const slot of ord) {
+        const g = state.garments[slot]; if (g.fillMode === 'empty') continue;
+        const { left, top, boxW, boxH, flipX } = getGarmentBoxGeometry(slot);
+        const src = (g.fillMode === 'photo' && g.processedImage) ? g.processedImage : ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildGarmentSvg(slot, g)));
+        try {
+          const img = await loadImage(src);
+          ctx.save(); ctx.translate(left + boxW / 2, top + boxH / 2);
+          if (flipX) ctx.scale(-1, 1);
+          if (slot === 'outer') ctx.globalAlpha = (state.outerOpacity || 100) / 100;
+          if (g.fillMode === 'photo') {
+            const ir = img.naturalWidth / Math.max(1, img.naturalHeight), br = boxW / Math.max(1, boxH);
+            let dw = boxW, dh = boxH; if (ir > br) dh = boxW / ir; else dw = boxH * ir;
+            const eff = state.viewMode === 'mannequin' ? (state.outerOpen ? 'open' : 'closed') : state.outerStyle;
+            if (slot === 'outer' && eff === 'open') {
+              const sp = (boxW * (state.outerOpenGap || 28)) / 200;
+              ctx.drawImage(img, 0, 0, img.naturalWidth / 2, img.naturalHeight, -dw / 2 - sp, -dh / 2, dw / 2, dh);
+              ctx.drawImage(img, img.naturalWidth / 2, 0, img.naturalWidth / 2, img.naturalHeight, sp, -dh / 2, dw / 2, dh);
+            } else if (slot === 'outer' && eff === 'half') {
+              const f = 0.52;
+              if (state.outerHalfSide === 'left') ctx.drawImage(img, 0, 0, img.naturalWidth * f, img.naturalHeight, -dw / 2, -dh / 2, dw * f, dh);
+              else ctx.drawImage(img, img.naturalWidth * (1 - f), 0, img.naturalWidth * f, img.naturalHeight, -dw / 2 + dw * (1 - f), -dh / 2, dw * f, dh);
+            } else ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+          } else ctx.drawImage(img, -boxW / 2, -boxH / 2, boxW, boxH);
+          ctx.restore();
+        } catch (_) {}
+      }
+
+      for (const acc of state.extraAccessories) {
+        const { left, top, boxW, boxH, flipX } = getGarmentBoxGeometry('acc', acc);
+        try {
+          const img = await loadImage(acc.processedImage);
+          ctx.save(); ctx.translate(left + boxW / 2, top + boxH / 2);
+          if (flipX) ctx.scale(-1, 1);
+          ctx.drawImage(img, -boxW / 2, -boxH / 2, boxW, boxH);
+          ctx.restore();
+        } catch (_) {}
+      }
+      ctx.restore();
+      return out;
+    }
+
+    async function downloadCanvasBlob(canvas, filename) {
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+      if (navigator.canShare && blob) {
+        const f = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'MYFIT STUDIO 코디' }); return; } catch (_) {} }
+      }
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+    }
+
     function renderSavedLooksTab() {
       const box = document.getElementById('savedLooksList');
       if (!state.savedLooks.length) {
@@ -1320,30 +1466,35 @@
       }
       box.innerHTML = state.savedLooks.map(lk => `
         <div class="rounded-2xl border border-stone-200 bg-white overflow-hidden flex flex-col">
-          <button data-loadlk="${lk.id}" class="aspect-[4/5] w-full bg-paper flex items-center justify-center overflow-hidden">
-            ${lk.thumbnailDataUrl ? `<img src="${lk.thumbnailDataUrl}" class="w-full h-full object-cover"/>` : '<span class="text-xs text-stone-400">미리보기</span>'}
+          <button data-loadlk="${lk.id}" class="aspect-[4/5] w-full bg-white flex items-center justify-center overflow-hidden p-1">
+            ${lk.thumbnailDataUrl ? `<img src="${lk.thumbnailDataUrl}" class="w-full h-full object-contain"/>` : '<span class="text-xs text-stone-400">미리보기</span>'}
           </button>
-          <div class="p-2 flex items-center justify-between border-t border-stone-100">
-            <div class="min-w-0"><p class="text-[11px] font-extrabold text-ink truncate">${lk.name}</p><p class="text-[9px] text-stone-400">${lk.createdAt}</p></div>
-            <button data-dellk="${lk.id}" class="text-stone-400 hover:text-red-500 text-xs font-bold px-1.5">✕</button>
+          <div class="p-2 space-y-1.5 border-t border-stone-100">
+            <div class="flex items-center justify-between">
+              <div class="min-w-0"><p class="text-[11px] font-extrabold text-ink truncate">${lk.name}</p><p class="text-[9px] text-stone-400">${lk.createdAt}</p></div>
+              <button data-dellk="${lk.id}" class="text-stone-400 hover:text-red-500 text-xs font-bold px-1">✕</button>
+            </div>
+            <button data-savelkimg="${lk.id}" class="w-full py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-ink text-[10px] font-bold">📸 코디 사진 저장</button>
           </div>
         </div>`).join('');
+
       box.querySelectorAll('[data-loadlk]').forEach(b => b.addEventListener('click', () => {
         const lk = state.savedLooks.find(l => l.id === b.dataset.loadlk);
         if (!lk || !lk.payload) return;
-        const p = lk.payload;
-        Object.assign(state, {
-          viewMode: p.viewMode || 'board', outerStyle: p.outerStyle || 'side',
-          outerOpenGap: p.outerOpenGap ?? 28, outerHalfSide: p.outerHalfSide || 'right',
-          outerOpacity: p.outerOpacity ?? 100, backdrop: p.backdrop || 'ivory',
-          tuckIn: Boolean(p.tuckIn), outerOpen: p.outerOpen ?? true,
-          zOrder: p.zOrder || ['bottom', 'top', 'outer', 'shoes', 'hat', 'bag']
-        });
-        if (p.body) Object.assign(state.body, p.body);
-        SLOTS.forEach(s => { if (p.garments && p.garments[s]) state.garments[s] = { ...createDefaultGarment(s), ...p.garments[s] }; });
-        applyBackdrop(state.backdrop); renderMannequin(); renderGarments(); syncControlsUI();
+        applyLookPayload(lk.payload);
         showToast(`'${lk.name}' 코디를 불러왔습니다!`);
       }));
+
+      box.querySelectorAll('[data-savelkimg]').forEach(b => b.addEventListener('click', async () => {
+        const lk = state.savedLooks.find(l => l.id === b.dataset.savelkimg);
+        if (!lk || !lk.payload) return;
+        applyLookPayload(lk.payload);
+        showToast('순수 코디 이미지를 생성 중...');
+        const c = await renderLookToCanvas(2, true);
+        await downloadCanvasBlob(c, `${lk.name.replace(/\s+/g, '_')}.png`);
+        showToast('코디 사진이 저장되었습니다!');
+      }));
+
       box.querySelectorAll('[data-dellk]').forEach(b => b.addEventListener('click', async (e) => {
         e.stopPropagation();
         await MyFitDB.remove('looks', b.dataset.dellk);
@@ -1352,24 +1503,48 @@
       }));
     }
 
-    // 8. 업로드 & 정밀 누끼 편집 모달
-    function triggerPhotoUpload(slot) {
+    function applyLookPayload(p) {
+      Object.assign(state, {
+        viewMode: p.viewMode || 'board', outerStyle: p.outerStyle || 'side',
+        outerOpenGap: p.outerOpenGap ?? 28, outerHalfSide: p.outerHalfSide || 'right',
+        outerOpacity: p.outerOpacity ?? 100, backdrop: p.backdrop || 'ivory',
+        tuckIn: Boolean(p.tuckIn), outerOpen: p.outerOpen ?? true,
+        zOrder: p.zOrder || ['socks', 'bottom', 'top1', 'top2', 'outer', 'shoes', 'hat', 'bag', 'acc'],
+        extraAccessories: p.extraAccessories || []
+      });
+      if (p.body) Object.assign(state.body, p.body);
+      SLOTS.forEach(s => { if (p.garments && p.garments[s]) state.garments[s] = { ...createDefaultGarment(s), ...p.garments[s] }; });
+      applyBackdrop(state.backdrop); renderMannequin(); renderGarments(); syncControlsUI();
+    }
+
+    // 7. 업로드 & 누끼 편집 모달
+    function triggerPhotoUpload(slot, isExtraAcc = false) {
       pendingUploadTargetSlot = slot;
+      pendingAddExtraAcc = isExtraAcc;
       const i = document.getElementById('hiddenFileInput');
       i.value = ''; i.click();
     }
 
     async function handleNewImageDataUrl(rawUrl, slot) {
       const res = await processGarmentImage(rawUrl);
+      if (pendingAddExtraAcc && slot === 'acc') {
+        const newAcc = {
+          id: `acc_${Date.now()}`, fillMode: 'photo', rawImage: rawUrl, processedImage: res.dataUrl,
+          extractedColor: res.color, naturalAspect: res.aspect, boardX: 25, boardY: 22, boardScale: 0.9,
+          lengthCm: 18, widthCm: 18, offsetXCm: 4, offsetYCm: 4, flipX: false
+        };
+        state.extraAccessories.push(newAcc);
+        state.activeSlot = 'acc'; state.selectedAccId = newAcc.id; state.stageSelectedSlot = 'acc';
+        syncControlsUI(); renderGarments(); showToast('추가 악세서리를 착용했습니다!');
+        return;
+      }
       const g = state.garments[slot];
       g.fillMode = 'photo'; g.rawImage = rawUrl; g.processedImage = res.dataUrl;
       g.extractedColor = res.color; g.naturalAspect = res.aspect; g.wardrobeId = null;
-      state.activeSlot = slot; state.stageSelectedSlot = slot;
+      state.activeSlot = slot; state.selectedAccId = null; state.stageSelectedSlot = slot;
       if (state.autoSaveWardrobe) await saveSlotToWardrobe(slot, true);
       syncControlsUI(); renderGarments();
-      showToast(slot === 'outer' && state.garments.top.fillMode !== 'empty'
-        ? "아우터 완료! '앞섬 열기'로 이너가 보이게 코디해 보세요."
-        : `${SLOT_NAMES[slot]} 누끼 완료!`);
+      showToast(`${SLOT_NAMES[slot]} 누끼 완료!`);
     }
 
     const editor = { tool: 'crop', canvas: null, ctx: null, origCanvas: null, undoStack: [], isDrawing: false, sx: 0, sy: 0, cropRect: null, lassoPts: [] };
@@ -1385,8 +1560,7 @@
       const w = Math.max(2, Math.round(pImg.naturalWidth * s)), h = Math.max(2, Math.round(pImg.naturalHeight * s));
       editor.canvas.width = w; editor.canvas.height = h;
       editor.ctx.drawImage(pImg, 0, 0, w, h);
-      editor.origCanvas = document.createElement('canvas');
-      editor.origCanvas.width = w; editor.origCanvas.height = h;
+      editor.origCanvas = document.createElement('canvas'); editor.origCanvas.width = w; editor.origCanvas.height = h;
       editor.origCanvas.getContext('2d').drawImage(rImg, 0, 0, w, h);
       pushEditorUndo(); setEditorTool('crop');
       document.getElementById('cutoutModal').classList.remove('hidden');
@@ -1411,10 +1585,7 @@
     function initCutoutEditorEvents() {
       const c = document.getElementById('cutoutEditCanvas');
       let snap = null;
-      const getPt = (e) => {
-        const r = c.getBoundingClientRect();
-        return { x: ((e.clientX - r.left) / r.width) * c.width, y: ((e.clientY - r.top) / r.height) * c.height };
-      };
+      const getPt = (e) => { const r = c.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * c.width, y: ((e.clientY - r.top) / r.height) * c.height }; };
       const brush = (x, y) => {
         const rad = Number(document.getElementById('rangeBrushSize').value || 24);
         editor.ctx.save(); editor.ctx.beginPath(); editor.ctx.arc(x, y, rad, 0, Math.PI * 2);
@@ -1423,8 +1594,7 @@
         editor.ctx.restore();
       };
       c.addEventListener('pointerdown', (e) => {
-        const pt = getPt(e); editor.isDrawing = true; editor.sx = pt.x; editor.sy = pt.y;
-        c.setPointerCapture(e.pointerId);
+        const pt = getPt(e); editor.isDrawing = true; editor.sx = pt.x; editor.sy = pt.y; c.setPointerCapture(e.pointerId);
         if (editor.tool === 'wand') {
           const w = c.width, h = c.height, sx = Math.floor(pt.x), sy = Math.floor(pt.y);
           const imgD = editor.ctx.getImageData(0, 0, w, h), d = imgD.data, si = (sy * w + sx) * 4;
@@ -1490,53 +1660,6 @@
       });
     }
 
-    // 9. PNG 이미지 내보내기
-    async function renderLookToCanvas(sf = 2) {
-      const m = getStageMetrics(), out = document.getElementById('exportCanvas');
-      out.width = Math.round(m.stageW * sf); out.height = Math.round(m.stageH * sf);
-      const ctx = out.getContext('2d'); ctx.save(); ctx.scale(sf, sf);
-      ctx.fillStyle = { white: '#ffffff', ivory: '#f9f7f2', coolgray: '#eff1f4', linen: '#f4efe6', grid: '#fafaf8' }[state.backdrop] || '#f9f7f2';
-      ctx.fillRect(0, 0, m.stageW, m.stageH);
-
-      if (state.viewMode === 'mannequin') {
-        const b = new Blob([new XMLSerializer().serializeToString(document.getElementById('mannequinSvg'))], { type: 'image/svg+xml;charset=utf-8' });
-        const u = URL.createObjectURL(b);
-        try { ctx.drawImage(await loadImage(u), 0, 0, m.stageW, m.stageH); } finally { URL.revokeObjectURL(u); }
-      }
-
-      let ord = [...state.zOrder];
-      if (state.viewMode === 'mannequin' && state.tuckIn) { ord = ord.filter(s => s !== 'top' && s !== 'bottom'); ord.unshift('bottom'); ord.unshift('top'); }
-
-      for (const slot of ord) {
-        const g = state.garments[slot]; if (g.fillMode === 'empty') continue;
-        const { left, top, boxW, boxH, flipX } = getGarmentBoxGeometry(slot);
-        const src = (g.fillMode === 'photo' && g.processedImage) ? g.processedImage : ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildGarmentSvg(slot, g)));
-        try {
-          const img = await loadImage(src);
-          ctx.save(); ctx.translate(left + boxW / 2, top + boxH / 2);
-          if (flipX) ctx.scale(-1, 1);
-          if (slot === 'outer') ctx.globalAlpha = (state.outerOpacity || 100) / 100;
-          if (g.fillMode === 'photo') {
-            const ir = img.naturalWidth / Math.max(1, img.naturalHeight), br = boxW / Math.max(1, boxH);
-            let dw = boxW, dh = boxH; if (ir > br) dh = boxW / ir; else dw = boxH * ir;
-            const eff = state.viewMode === 'mannequin' ? (state.outerOpen ? 'open' : 'closed') : state.outerStyle;
-            if (slot === 'outer' && eff === 'open') {
-              const sp = (boxW * (state.outerOpenGap || 28)) / 200;
-              ctx.drawImage(img, 0, 0, img.naturalWidth / 2, img.naturalHeight, -dw / 2 - sp, -dh / 2, dw / 2, dh);
-              ctx.drawImage(img, img.naturalWidth / 2, 0, img.naturalWidth / 2, img.naturalHeight, sp, -dh / 2, dw / 2, dh);
-            } else if (slot === 'outer' && eff === 'half') {
-              const f = 0.52;
-              if (state.outerHalfSide === 'left') ctx.drawImage(img, 0, 0, img.naturalWidth * f, img.naturalHeight, -dw / 2, -dh / 2, dw * f, dh);
-              else ctx.drawImage(img, img.naturalWidth * (1 - f), 0, img.naturalWidth * f, img.naturalHeight, -dw / 2 + dw * (1 - f), -dh / 2, dw * f, dh);
-            } else ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
-          } else ctx.drawImage(img, -boxW / 2, -boxH / 2, boxW, boxH);
-          ctx.restore();
-        } catch (_) {}
-      }
-      ctx.restore();
-      return out;
-    }
-
     function applyBackdrop(k) {
       state.backdrop = k;
       const st = document.getElementById('stageCanvas');
@@ -1560,7 +1683,7 @@
       state.outerStyle = next;
       if (next !== 'side') {
         state.zOrder = state.zOrder.filter(x => x !== 'outer');
-        state.zOrder.splice(Math.max(state.zOrder.indexOf('top') + 1, 2), 0, 'outer');
+        state.zOrder.splice(Math.max(state.zOrder.indexOf('top2') + 1, 3), 0, 'outer');
       }
       syncControlsUI(); renderGarments();
     }
@@ -1580,7 +1703,23 @@
       document.getElementById('btnGoWardrobeTab').addEventListener('click', () => { state.wardrobeFilter = state.activeSlot; switchTab('wardrobe'); });
       document.getElementById('btnModeBoard').addEventListener('click', () => { state.viewMode = 'board'; renderMannequin(); renderGarments(); syncControlsUI(); });
       document.getElementById('btnModeMannequin').addEventListener('click', () => { state.viewMode = 'mannequin'; renderMannequin(); renderGarments(); syncControlsUI(); });
+      document.getElementById('btnMode3D').addEventListener('click', () => { state.viewMode = '3d'; renderMannequin(); renderGarments(); syncControlsUI(); showToast('슬라이더로 360° 회전해 보세요!'); });
       document.getElementById('btnSwitchToMannequin').addEventListener('click', () => { state.viewMode = 'mannequin'; renderMannequin(); renderGarments(); syncControlsUI(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      document.getElementById('rangeTurntableAngle').addEventListener('input', (e) => {
+        state.turntableAngle = Number(e.target.value);
+        document.getElementById('valTurntableAngle').textContent = `${state.turntableAngle}°`;
+        renderGarments();
+      });
+      document.getElementById('btnResetAngle').addEventListener('click', () => {
+        state.turntableAngle = 0;
+        document.getElementById('rangeTurntableAngle').value = 0;
+        document.getElementById('valTurntableAngle').textContent = '0°';
+        renderGarments();
+      });
+
+      document.querySelectorAll('.layer-jump-btn').forEach(b => b.addEventListener('click', () => selectSlot(b.dataset.layerJump, true)));
+      document.getElementById('btnAddMoreAccessory').addEventListener('click', () => triggerPhotoUpload('acc', true));
 
       const cycleOuter = () => { const seq = ['side', 'open', 'half', 'closed']; setOuterStyle(seq[(seq.indexOf(state.outerStyle) + 1) % seq.length]); };
       document.getElementById('btnOuterLayerMode').addEventListener('click', cycleOuter);
@@ -1594,9 +1733,12 @@
       document.getElementById('btnToggleOuterOpen').addEventListener('click', () => { state.outerOpen = !state.outerOpen; renderGarments(); syncControlsUI(); });
       document.getElementById('btnResetMannequinPos').addEventListener('click', () => { SLOTS.forEach(s => { state.garments[s].offsetXCm = 0; state.garments[s].offsetYCm = 0; }); renderGarments(); });
 
-      document.getElementById('stageCanvas').addEventListener('pointerdown', (e) => { if (e.target.id === 'stageCanvas' || e.target.id === 'garmentsLayer') { state.stageSelectedSlot = null; renderGarments(); } });
-      document.getElementById('btnQuickDeselect').addEventListener('click', () => { state.stageSelectedSlot = null; renderGarments(); });
-      document.getElementById('btnQuickFlip').addEventListener('click', () => { if (state.stageSelectedSlot) { state.garments[state.stageSelectedSlot].flipX = !state.garments[state.stageSelectedSlot].flipX; renderGarments(); } });
+      document.getElementById('stageCanvas').addEventListener('pointerdown', (e) => { if (e.target.id === 'stageCanvas' || e.target.id === 'garmentsLayer') { state.stageSelectedSlot = null; state.selectedAccId = null; renderGarments(); } });
+      document.getElementById('btnQuickDeselect').addEventListener('click', () => { state.stageSelectedSlot = null; state.selectedAccId = null; renderGarments(); });
+      document.getElementById('btnQuickFlip').addEventListener('click', () => {
+        const target = state.selectedAccId ? state.extraAccessories.find(x => x.id === state.selectedAccId) : (state.stageSelectedSlot ? state.garments[state.stageSelectedSlot] : null);
+        if (target) { target.flipX = !target.flipX; renderGarments(); }
+      });
       document.getElementById('btnQuickForward').addEventListener('click', () => {
         const s = state.stageSelectedSlot, i = state.zOrder.indexOf(s);
         if (i >= 0 && i < state.zOrder.length - 1) { [state.zOrder[i], state.zOrder[i + 1]] = [state.zOrder[i + 1], state.zOrder[i]]; renderGarments(); }
@@ -1611,16 +1753,11 @@
       document.getElementById('selectCutoutEngine').addEventListener('change', (e) => state.cutoutEngine = e.target.value);
       document.getElementById('chkAutoSaveWardrobe').addEventListener('change', (e) => state.autoSaveWardrobe = e.target.checked);
 
-      document.getElementById('btnUploadPhoto').addEventListener('click', () => triggerPhotoUpload(state.activeSlot));
-      document.getElementById('btnAddWardrobeDirect').addEventListener('click', () => triggerPhotoUpload(state.wardrobeFilter === 'all' ? state.activeSlot : state.wardrobeFilter));
+      document.getElementById('btnUploadPhoto').addEventListener('click', () => triggerPhotoUpload(state.activeSlot, false));
+      document.getElementById('btnAddWardrobeDirect').addEventListener('click', () => triggerPhotoUpload(state.wardrobeFilter === 'all' ? state.activeSlot : state.wardrobeFilter, false));
       document.getElementById('hiddenFileInput').addEventListener('change', (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         const r = new FileReader(); r.onload = (ev) => handleNewImageDataUrl(ev.target.result, pendingUploadTargetSlot); r.readAsDataURL(f);
-      });
-      window.addEventListener('paste', (e) => {
-        for (const it of (e.clipboardData && e.clipboardData.items) || []) {
-          if (it.type.startsWith('image/')) { const r = new FileReader(); r.onload = (ev) => handleNewImageDataUrl(ev.target.result, state.activeSlot); r.readAsDataURL(it.getAsFile()); break; }
-        }
       });
 
       document.getElementById('btnEmptySlot').addEventListener('click', () => {
@@ -1638,14 +1775,24 @@
       document.querySelectorAll('.half-side-btn').forEach(b => b.addEventListener('click', () => { state.outerHalfSide = b.dataset.halfSide; syncControlsUI(); renderGarments(); }));
       document.getElementById('rangeOuterOpacity').addEventListener('input', (e) => { state.outerOpacity = Number(e.target.value); document.getElementById('valOuterOpacity').textContent = `${state.outerOpacity}%`; renderGarments(); });
 
-      document.getElementById('rangeBoardScale').addEventListener('input', (e) => { const v = Number(e.target.value); state.garments[state.activeSlot].boardScale = v / 100; document.getElementById('valBoardScale').textContent = `${v}%`; renderGarments(); });
+      document.getElementById('rangeBoardScale').addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        const t = state.selectedAccId ? state.extraAccessories.find(x => x.id === state.selectedAccId) : state.garments[state.activeSlot];
+        if (t) t.boardScale = v / 100;
+        document.getElementById('valBoardScale').textContent = `${v}%`; renderGarments();
+      });
       document.getElementById('rangeLengthCm').addEventListener('input', (e) => { const v = Number(e.target.value); state.garments[state.activeSlot].lengthCm = v; document.getElementById('valLengthCm').textContent = `${v} cm`; renderGarments(); });
       document.getElementById('rangeWidthCm').addEventListener('input', (e) => { const v = Number(e.target.value); state.garments[state.activeSlot].widthCm = v; document.getElementById('valWidthCm').textContent = `${v} cm`; renderGarments(); });
 
+      // 남/녀 체형 & 여성 가슴/골반 이벤트
       const saveB = () => MyFitDB.setPref('body', state.body);
+      document.getElementById('btnGenderFemale').addEventListener('click', () => { state.body.gender = 'female'; state.body.height = 165; state.body.shoulder = 38; renderMannequin(); renderGarments(); syncControlsUI(); saveB(); });
+      document.getElementById('btnGenderMale').addEventListener('click', () => { state.body.gender = 'male'; state.body.height = 176; state.body.shoulder = 45; renderMannequin(); renderGarments(); syncControlsUI(); saveB(); });
       document.getElementById('rangeBodyHeight').addEventListener('input', (e) => { state.body.height = Number(e.target.value); renderMannequin(); renderGarments(); syncControlsUI(); saveB(); });
       document.getElementById('rangeBodyShoulder').addEventListener('input', (e) => { state.body.shoulder = Number(e.target.value); renderMannequin(); renderGarments(); syncControlsUI(); saveB(); });
       document.getElementById('rangeBodyBuild').addEventListener('input', (e) => { state.body.build = Number(e.target.value); renderMannequin(); syncControlsUI(); saveB(); });
+      document.getElementById('rangeBodyBust').addEventListener('input', (e) => { state.body.bust = Number(e.target.value); renderMannequin(); syncControlsUI(); saveB(); });
+      document.getElementById('rangeBodyHip').addEventListener('input', (e) => { state.body.hip = Number(e.target.value); renderMannequin(); syncControlsUI(); saveB(); });
       document.getElementById('rangeBodyLegs').addEventListener('input', (e) => { state.body.legRatio = Number(e.target.value); renderMannequin(); renderGarments(); syncControlsUI(); saveB(); });
 
       const sl = document.getElementById('skinToneList');
@@ -1670,7 +1817,7 @@
       });
       document.getElementById('btnApplyCutout').addEventListener('click', async () => {
         const tr = trimTransparentCanvas(editor.canvas), slot = state.activeSlot, g = state.garments[slot];
-        g.processedImage = compressDataUrlFromCanvas(tr, 740);
+        g.processedImage = compressDataUrlFromCanvas(tr, 720);
         g.extractedColor = extractDominantColorFromCanvas(tr);
         g.naturalAspect = tr.width / Math.max(1, tr.height);
         document.getElementById('cutoutModal').classList.add('hidden');
@@ -1685,7 +1832,7 @@
       document.getElementById('btnConfirmSaveLook').addEventListener('click', async () => {
         const name = (document.getElementById('inputLookName').value || '내 코디').trim();
         document.getElementById('saveLookModal').classList.add('hidden');
-        const thumbUrl = (await renderLookToCanvas(1)).toDataURL('image/jpeg', 0.72), d = new Date();
+        const thumbUrl = (await renderLookToCanvas(1, true)).toDataURL('image/jpeg', 0.8), d = new Date();
         const look = {
           id: `look_${Date.now()}`, name,
           createdAt: `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`,
@@ -1694,26 +1841,20 @@
             viewMode: state.viewMode, outerStyle: state.outerStyle, outerOpenGap: state.outerOpenGap,
             outerHalfSide: state.outerHalfSide, outerOpacity: state.outerOpacity, backdrop: state.backdrop,
             tuckIn: state.tuckIn, outerOpen: state.outerOpen, zOrder: [...state.zOrder],
+            extraAccessories: JSON.parse(JSON.stringify(state.extraAccessories)),
             body: { ...state.body }, garments: JSON.parse(JSON.stringify(state.garments))
           }
         };
         await MyFitDB.put('looks', look);
         state.savedLooks = await MyFitDB.getAll('looks');
-        renderSavedLooksTab(); syncControlsUI(); showToast(`'${name}' 코디를 저장했습니다!`);
+        renderSavedLooksTab(); syncControlsUI(); showToast(`'${name}' 순수 코디를 저장했습니다!`);
       });
 
-      document.getElementById('btnExportPng').addEventListener('click', async () => {
-        showToast('코디 이미지를 생성하고 있어요...');
-        const blob = await new Promise(r => renderLookToCanvas(2).then(c => c.toBlob(r, 'image/png')));
-        const fn = `myfit_${Date.now()}.png`;
-        if (navigator.canShare && blob) {
-          const f = new File([blob], fn, { type: 'image/png' });
-          if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'MYFIT STUDIO 코디' }); return; } catch (_) {} }
-        }
-        const u = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(u), 1000);
-        showToast('코디 이미지가 저장되었습니다!');
+      document.getElementById('btnExportClothesOnly').addEventListener('click', async () => {
+        showToast('순수 코디 이미지를 생성하고 있어요...');
+        const c = await renderLookToCanvas(2, true);
+        await downloadCanvasBlob(c, `myfit_coordi_${Date.now()}.png`);
+        showToast('순수 코디 사진이 저장되었습니다!');
       });
 
       window.addEventListener('resize', () => { renderMannequin(); renderGarments(); });
