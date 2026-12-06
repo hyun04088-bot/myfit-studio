@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -254,6 +255,11 @@
         <!-- 배치된 의류 레이어 -->
         <div id="garmentsLayer" class="absolute inset-0 z-10"></div>
 
+        <!-- 2단계: 실사 착샷 / 배경 교체 결과 레이어 -->
+        <div id="aiResultLayer" class="hidden absolute inset-0 z-20 pointer-events-none flex items-center justify-center overflow-hidden">
+          <img id="aiResultImg" draggable="false" class="w-full h-full object-contain" />
+        </div>
+
         <!-- 전/후 비교 와이프 라인 -->
         <div id="wipeOverlay" class="hidden absolute inset-y-0 z-30 pointer-events-none" style="left: 50%;">
           <div class="absolute inset-y-0 -left-[0.5px] w-[1px] bg-ink"></div>
@@ -297,6 +303,18 @@
 
       <!-- B. 나란히 비교(Split View) 캔버스 -->
       <div id="splitStageWrap" class="hidden w-full h-[430px] canvas-light hairline-b grid grid-cols-2 overflow-hidden select-none"></div>
+
+      <!-- 2단계: 실사 착샷 · 배경 교체 1줄 액션 바 (내 사진 비교 모드 전용) -->
+      <div id="aiActionStrip" class="px-4 h-10 bg-white hairline-b flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-1.5">
+          <button id="btnOpenAiTryOn" class="h-7 px-2.5 bg-ink text-white font-medium">실사 착샷</button>
+          <button id="btnOpenAiBgSwap" class="h-7 px-2.5 hairline bg-white text-ink font-medium">배경 교체</button>
+        </div>
+        <div id="aiResultControls" class="hidden flex items-center gap-1">
+          <button id="btnToggleAiResultView" class="h-7 px-2 bg-ink text-white font-medium">결과</button>
+          <button id="btnClearAiResult" class="h-7 px-2 hairline bg-white text-muted font-medium">해제</button>
+        </div>
+      </div>
 
       <!-- ==================== 하단 상태 기반 컨트롤 영역 ==================== -->
 
@@ -483,6 +501,30 @@
       </div>
       <div id="userPhotosGrid" class="grid grid-cols-3 border-l border-line"></div>
 
+      <!-- 2단계: 실사 착샷 & 배경 교체 엔진 설정 -->
+      <div class="px-4 py-3 hairline-t hairline-b mt-4 space-y-3 text-[11px]">
+        <div class="flex items-center justify-between">
+          <span class="text-[13px] font-semibold">실사·배경 엔진</span>
+          <span id="aiEngineStatusBadge" class="text-[10px] text-muted">온디바이스</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-aieng="ondevice" class="aieng-btn h-8 bg-ink text-white font-medium">온디바이스</button>
+          <button data-aieng="gemini" class="aieng-btn h-8 hairline bg-white text-ink font-medium">Gemini API</button>
+          <button data-aieng="proxy" class="aieng-btn h-8 hairline bg-white text-ink font-medium">프록시 서버</button>
+        </div>
+        <div id="aiGeminiConfigBox" class="hidden space-y-2">
+          <input type="password" id="inputAiApiKey" placeholder="Gemini API 키" class="w-full h-8 px-2.5 hairline bg-white text-[11px] outline-none focus:border-ink" />
+          <input type="text" id="inputAiModel" placeholder="모델명 (예: gemini-2.5-flash-image)" class="w-full h-8 px-2.5 hairline bg-white text-[11px] outline-none focus:border-ink" />
+        </div>
+        <div id="aiProxyConfigBox" class="hidden space-y-2">
+          <input type="url" id="inputAiProxyUrl" placeholder="프록시 엔드포인트 URL (https://...)" class="w-full h-8 px-2.5 hairline bg-white text-[11px] outline-none focus:border-ink" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] text-muted">기기 내부에만 저장됨</span>
+          <button id="btnSaveAiConfig" class="h-7 px-3 bg-ink text-white font-medium">설정 저장</button>
+        </div>
+      </div>
+
       <div class="px-4 py-3 hairline-t hairline-b mt-4 space-y-2.5">
         <span class="text-[13px] font-semibold block">데이터 관리</span>
         <div class="grid grid-cols-3 gap-2 text-[11px]">
@@ -608,9 +650,84 @@
     </div>
   </div>
 
+  <!-- ==================== 2단계: 실사 착샷 & 배경 교체 스튜디오 모달 ==================== -->
+  <div id="aiStudioModal" class="hidden fixed inset-0 z-50 bg-white flex flex-col">
+    <div class="h-12 px-4 hairline-b flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-4 h-full text-[12px]">
+        <button data-aimode="tryon" class="aimode-btn h-full border-b-2 border-ink font-semibold text-ink">실사 착샷</button>
+        <button data-aimode="bgswap" class="aimode-btn h-full border-b-2 border-transparent font-normal text-muted">배경 교체</button>
+      </div>
+      <button id="btnCloseAiStudio" class="h-7 px-2.5 hairline text-[11px] font-medium">닫기</button>
+    </div>
+
+    <!-- 결과 / 원본 미리보기 캔버스 -->
+    <div id="aiPreviewStage" class="relative flex-1 min-h-0 canvas-light hairline-b flex items-center justify-center overflow-hidden p-3">
+      <img id="aiPreviewImg" draggable="false" class="max-w-full max-h-full object-contain" />
+      <div id="aiPreviewToggleBar" class="hidden absolute top-2.5 right-2.5 flex items-center gap-1 text-[10px]">
+        <button data-aiprev="after" class="aiprev-btn h-6 px-2 bg-ink text-white font-medium">결과</button>
+        <button data-aiprev="before" class="aiprev-btn h-6 px-2 hairline bg-white text-ink font-medium">원본</button>
+      </div>
+      <div id="aiStudioBusy" class="hidden absolute inset-0 bg-white/94 flex items-center justify-center p-6">
+        <div class="w-full max-w-xs space-y-2.5">
+          <div class="flex items-center justify-between text-[12px]">
+            <span id="aiBusyTitle" class="font-medium text-ink">처리 중</span>
+            <span id="aiBusyPct" class="font-semibold text-ink">0%</span>
+          </div>
+          <div class="w-full h-1 bg-line overflow-hidden">
+            <div id="aiBusyBar" class="h-full bg-ink transition-all duration-150" style="width: 5%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 옵션 컨트롤 -->
+    <div class="p-4 bg-white space-y-3 shrink-0 text-[11px]">
+      <!-- 탭 A: 실사 착샷 옵션 -->
+      <div id="aiTryOnOptions" class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-ink">디테일 보존</span>
+          <span id="aiTryOnEngineTag" class="text-[10px] text-muted">온디바이스</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button data-aiflag="print" class="aiflag-btn h-8 bg-ink text-white font-medium">프린팅·로고 고정</button>
+          <button data-aiflag="texture" class="aiflag-btn h-8 bg-ink text-white font-medium">골지·레이스 질감</button>
+          <button data-aiflag="seam" class="aiflag-btn h-8 bg-ink text-white font-medium">어깨 절개선·핏</button>
+          <button data-aiflag="occlusion" class="aiflag-btn h-8 bg-ink text-white font-medium">팔·손 자연 가림</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="space-y-1">
+            <div class="flex justify-between"><span class="text-muted">음영 밀착</span><span id="valAiShade" class="font-medium">45%</span></div>
+            <input type="range" id="rngAiShade" min="0" max="100" value="45" class="w-full" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between"><span class="text-muted">자연광 동화</span><span id="valAiRelight" class="font-medium">50%</span></div>
+            <input type="range" id="rngAiRelight" min="0" max="100" value="50" class="w-full" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 탭 B: 배경 교체 옵션 -->
+      <div id="aiBgSwapOptions" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-ink">배경 선택</span>
+          <span id="aiBgEngineTag" class="text-[10px] text-muted">온디바이스</span>
+        </div>
+        <div id="aiBgPresetGrid" class="grid grid-cols-3 gap-1.5"></div>
+        <input type="text" id="inputAiBgPrompt" placeholder="추가 배경 지시 (API 모드 · 예: 성수동 콘크리트 카페)" class="w-full h-8 px-2.5 hairline bg-white text-[11px] outline-none focus:border-ink" />
+      </div>
+
+      <!-- 실행 / 적용 버튼 -->
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <button id="btnRunAiProcess" class="col-span-2 h-10 bg-ink text-white text-[12px] font-medium">실사 생성</button>
+        <button id="btnApplyAiResult" class="h-10 hairline bg-white text-muted text-[12px] font-medium" disabled>스튜디오 적용</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 숨김 입력 및 내보내기 캔버스 -->
   <input type="file" id="inputGarmentFile" accept="image/*" class="hidden" />
   <input type="file" id="inputUserPhotoFile" accept="image/*" class="hidden" />
+  <input type="file" id="inputBgPhotoFile" accept="image/*" class="hidden" />
   <input type="file" id="inputBackupFile" accept="application/json" class="hidden" />
   <canvas id="exportCanvas" class="hidden"></canvas>
 
@@ -749,6 +866,9 @@
       loupeMode: false,
       activeLookSlot: 'A',
       lookSlots: { A: [], B: [], C: [] },
+      aiResultBySlot: { A: null, B: null, C: null },
+      showAiResult: true,
+      aiConfig: { engine: 'ondevice', apiKey: '', proxyUrl: '', model: 'gemini-2.5-flash-image' },
       splitCols: 2,
       splitUsePhoto: true,
       splitSync: false,
@@ -1598,12 +1718,40 @@
       const wipeOv = document.getElementById('wipeOverlay');
       wipeOv.classList.toggle('hidden', !showWipe);
       wipeOv.style.left = `${state.wipePct}%`;
-      document.getElementById('garmentsLayer').style.clipPath = showWipe ? `inset(0 0 0 ${state.wipePct}%)` : 'none';
+      const wipeClip = showWipe ? `inset(0 0 0 ${state.wipePct}%)` : 'none';
+      document.getElementById('garmentsLayer').style.clipPath = wipeClip;
+
+      const aiRes = isMyPhoto ? state.aiResultBySlot[state.activeLookSlot] : null;
+      const showAi = Boolean(aiRes) && state.showAiResult && !state.adjustPhotoMode;
+      const aiLayer = document.getElementById('aiResultLayer');
+      aiLayer.classList.toggle('hidden', !showAi);
+      aiLayer.style.clipPath = wipeClip;
+      if (showAi) document.getElementById('aiResultImg').src = aiRes;
+      document.getElementById('garmentsLayer').classList.toggle('hidden', showAi);
 
       const showAdj = isMyPhoto && Boolean(p) && state.adjustPhotoMode;
       document.getElementById('anchorGuidesLayer').classList.toggle('hidden', !showAdj);
       document.getElementById('photoAdjustBar').classList.toggle('hidden', !showAdj);
-      document.getElementById('btnExportBeforeAfter').classList.toggle('hidden', !(isMyPhoto && Boolean(p) && state.placedItems.length > 0));
+      document.getElementById('btnExportBeforeAfter').classList.toggle('hidden', !(isMyPhoto && Boolean(p) && (state.placedItems.length > 0 || Boolean(aiRes))));
+    }
+
+    function switchLookSlot(nextSlot) {
+      if (!['A', 'B', 'C'].includes(nextSlot)) return;
+      state.lookSlots[state.activeLookSlot] = state.placedItems;
+      state.activeLookSlot = nextSlot;
+      if (!Array.isArray(state.lookSlots[nextSlot])) state.lookSlots[nextSlot] = [];
+      state.placedItems = state.lookSlots[nextSlot];
+      state.selectedId = null;
+      state.warpMode = false;
+      renderStageBackground();
+      renderMatchItems();
+      syncStudioPanels();
+      if (state.loupeMode) refreshLoupeBaseCanvas();
+    }
+
+    function getActiveLookSlotsList() {
+      state.lookSlots[state.activeLookSlot] = state.placedItems;
+      return ['A', 'B', 'C'].filter(k => (state.lookSlots[k] || []).length > 0 || Boolean(state.aiResultBySlot[k]));
     }
 
     function switchLookSlot(nextSlot) {
@@ -1900,19 +2048,37 @@
       document.getElementById('splitSubBar').classList.toggle('hidden', !isSplit);
       document.getElementById('matchStageWrap').classList.toggle('hidden', isSplit);
       document.getElementById('splitStageWrap').classList.toggle('hidden', !isSplit);
+      document.getElementById('aiActionStrip').classList.toggle('hidden', !isMyPhoto);
 
       if (isMyPhoto) {
-        const pTabs = document.getElementById('photoPresetTabs'), actP = getActiveUserPhoto();
-        pTabs.innerHTML = state.userPhotos.length
-          ? state.userPhotos.map((p, idx) => `<button data-pidx="${p.id}" class="h-6 px-2 shrink-0 ${actP && actP.id === p.id ? 'bg-ink text-white font-medium' : 'hairline bg-white text-muted'}">사진 ${idx + 1}</button>`).join('')
-          : `<span class="text-muted text-[11px]">사진 없음</span>`;
-        pTabs.querySelectorAll('[data-pidx]').forEach(b => {
-          b.onclick = () => { state.activePhotoId = b.dataset.pidx; savePhotosPref(); renderStageBackground(); syncStudioPanels(); };
-        });
+        const curAiRes = state.aiResultBySlot[state.activeLookSlot];
+        document.getElementById('aiResultControls').classList.toggle('hidden', !curAiRes);
+        const tBtn = document.getElementById('btnToggleAiResultView');
+        tBtn.textContent = state.showAiResult ? '결과' : '레이어';
+        tBtn.className = `h-7 px-2 font-medium ${state.showAiResult ? 'bg-ink text-white' : 'hairline bg-white text-ink'}`;
+        // 내 사진 프리셋 탭(사진 1, 사진 2...) 렌더링
+        const pTabs = document.getElementById('photoPresetTabs');
+        if (!state.userPhotos.length) {
+          pTabs.innerHTML = `<span class="text-muted text-[10px]">사진 미등록</span>`;
+        } else {
+          const actId = getActiveUserPhoto()?.id;
+          pTabs.innerHTML = state.userPhotos.map((up, idx) => `
+            <button data-pset="${up.id}" class="h-6 px-2 shrink-0 text-[10px] font-medium ${up.id === actId ? 'bg-ink text-white' : 'hairline bg-white text-muted'}">사진 ${idx + 1}</button>`).join('');
+          pTabs.querySelectorAll('[data-pset]').forEach(b => {
+            b.onclick = () => {
+              state.activePhotoId = b.dataset.pset;
+              savePhotosPref();
+              renderStageBackground();
+              syncStudioPanels();
+            };
+          });
+        }
+
+        // 착장 A/B/C 슬롯 및 도구 버튼 상태 동기화
         document.querySelectorAll('.lslot-btn').forEach(b => {
           const k = b.dataset.lslot;
           const isAct = k === state.activeLookSlot;
-          const hasIt = (k === state.activeLookSlot ? state.placedItems : (state.lookSlots[k] || [])).length > 0;
+          const hasIt = (k === state.activeLookSlot ? state.placedItems : (state.lookSlots[k] || [])).length > 0 || Boolean(state.aiResultBySlot[k]);
           b.className = `lslot-btn h-6 px-1.5 text-[10px] font-medium ${isAct ? 'bg-ink text-white' : (hasIt ? 'text-ink underline' : 'text-muted')}`;
         });
         document.getElementById('btnToggleLoupe').className = `h-6 px-2 font-medium ${state.loupeMode ? 'bg-ink text-white' : 'hairline bg-white text-muted'}`;
@@ -1946,7 +2112,7 @@
       document.getElementById('categoryWrap').classList.toggle('hidden', isSplit);
       document.getElementById('splitColHeaderWrap').classList.toggle('hidden', !isSplit);
 
-      // 피팅룸 빠른 교체 바
+      // 피팅룸 빠른 교체 바 (같은 부위 옷장 아이템)
       const sameCat = state.wardrobe.filter(w => w.slot === (active.slot || 'top2'));
       const qWrap = document.getElementById('quickSwapWrap');
       qWrap.classList.toggle('hidden', sameCat.length < 2);
@@ -2034,6 +2200,12 @@
       document.getElementById('inputItemMemo').value = active.memo || '';
     }
 
+    // 착장 슬롯 활성 목록 계산 (AI 실사 결과 포함)
+    function getActiveLookSlotsList() {
+      state.lookSlots[state.activeLookSlot] = state.placedItems;
+      return ['A', 'B', 'C'].filter(k => (state.lookSlots[k] || []).length > 0 || Boolean(state.aiResultBySlot[k]));
+    }
+
     // ==================== 8. 옷장 · 룩북 · 설정 렌더링 ====================
     function placeWardrobeItem(wItem, forceSplitCol = null) {
       if (state.studioMode === 'split' || forceSplitCol !== null) {
@@ -2057,7 +2229,7 @@
           price: wItem.price || '', memo: wItem.memo || '',
           wardrobeId: wItem.id
         };
-        switchView('studio')
+        switchView('studio');
         renderSplitView();
         syncStudioPanels();
         return;
@@ -2086,6 +2258,7 @@
       state.lookSlots[state.activeLookSlot] = state.placedItems;
       state.selectedId = placed.id;
       state.warpMode = false;
+      state.showAiResult = false;
       switchView('studio');
       renderStageBackground();
       renderMatchItems();
@@ -2181,6 +2354,8 @@
           if (!lk || !lk.items) return;
           state.placedItems = JSON.parse(JSON.stringify(lk.items));
           state.lookSlots[state.activeLookSlot] = state.placedItems;
+          state.aiResultBySlot[state.activeLookSlot] = lk.aiResult || null;
+          state.showAiResult = Boolean(lk.aiResult);
           state.selectedId = null;
           state.studioMode = lk.mode || 'myphoto';
           switchView('studio');
@@ -2215,52 +2390,78 @@
       const grid = document.getElementById('userPhotosGrid');
       if (!state.userPhotos.length) {
         grid.innerHTML = `<div class="col-span-3 py-12 text-center text-[11px] text-muted hairline-b hairline-r">등록된 사진 없음</div>`;
-        return;
+      } else {
+        grid.innerHTML = state.userPhotos.map((p, idx) => {
+          const isAct = getActiveUserPhoto()?.id === p.id;
+          return `
+            <div class="hairline-r hairline-b bg-white flex flex-col">
+              <button data-selup="${p.id}" class="aspect-[3/4] w-full bg-studio p-1 flex items-center justify-center ${isAct ? 'outline outline-1 outline-ink -outline-offset-1' : ''}">
+                <img src="${p.src}" class="w-full h-full object-contain"/>
+              </button>
+              <div class="px-2 py-1.5 hairline-t flex items-center justify-between text-[10px]">
+                <span class="${isAct ? 'font-semibold text-ink' : 'text-muted'}">사진 ${idx + 1}</span>
+                <button data-delup="${p.id}" class="text-muted hover:text-accent">삭제</button>
+              </div>
+            </div>`;
+        }).join('');
+        grid.querySelectorAll('[data-selup]').forEach(b => {
+          b.onclick = () => {
+            state.activePhotoId = b.dataset.selup;
+            savePhotosPref();
+            syncSettingsUI();
+            notify('기본 사진 선택됨');
+          };
+        });
+        grid.querySelectorAll('[data-delup]').forEach(b => {
+          b.onclick = () => {
+            state.userPhotos = state.userPhotos.filter(x => x.id !== b.dataset.delup);
+            if (state.activePhotoId === b.dataset.delup) state.activePhotoId = state.userPhotos[0]?.id || null;
+            savePhotosPref();
+            syncSettingsUI();
+            notify('삭제됨');
+          };
+        });
       }
-      grid.innerHTML = state.userPhotos.map((p, idx) => {
-        const isAct = getActiveUserPhoto()?.id === p.id;
-        return `
-          <div class="hairline-r hairline-b bg-white flex flex-col">
-            <button data-selup="${p.id}" class="aspect-[3/4] w-full bg-studio p-1 flex items-center justify-center ${isAct ? 'outline outline-1 outline-ink -outline-offset-1' : ''}">
-              <img src="${p.src}" class="w-full h-full object-contain"/>
-            </button>
-            <div class="px-2 py-1.5 hairline-t flex items-center justify-between text-[10px]">
-              <span class="${isAct ? 'font-semibold text-ink' : 'text-muted'}">사진 ${idx + 1}</span>
-              <button data-delup="${p.id}" class="text-muted hover:text-accent">삭제</button>
-            </div>
-          </div>`;
-      }).join('');
-      grid.querySelectorAll('[data-selup]').forEach(b => {
-        b.onclick = () => {
-          state.activePhotoId = b.dataset.selup;
-          savePhotosPref();
-          syncSettingsUI();
-          notify('기본 사진 선택됨');
-        };
+
+      // 2단계: 실사·배경 엔진 설정 UI 동기화
+      const eng = state.aiConfig.engine || 'ondevice';
+      document.querySelectorAll('.aieng-btn').forEach(b => {
+        const a = b.dataset.aieng === eng;
+        b.className = `aieng-btn h-8 font-medium ${a ? 'bg-ink text-white' : 'hairline bg-white text-ink'}`;
       });
-      grid.querySelectorAll('[data-delup]').forEach(b => {
-        b.onclick = () => {
-          state.userPhotos = state.userPhotos.filter(x => x.id !== b.dataset.delup);
-          if (state.activePhotoId === b.dataset.delup) state.activePhotoId = state.userPhotos[0]?.id || null;
-          savePhotosPref();
-          syncSettingsUI();
-          notify('삭제됨');
-        };
-      });
+      document.getElementById('aiGeminiConfigBox').classList.toggle('hidden', eng !== 'gemini');
+      document.getElementById('aiProxyConfigBox').classList.toggle('hidden', eng !== 'proxy');
+      document.getElementById('inputAiApiKey').value = state.aiConfig.apiKey || '';
+      document.getElementById('inputAiModel').value = state.aiConfig.model || 'gemini-2.5-flash-image';
+      document.getElementById('inputAiProxyUrl').value = state.aiConfig.proxyUrl || '';
+      document.getElementById('aiEngineStatusBadge').textContent = eng === 'gemini' ? 'Gemini API' : (eng === 'proxy' ? '프록시 서버' : '온디바이스');
     }
 
     // ==================== 9. 고해상도 내보내기 · A/B/C 합본 · 전/후 · 2.5x 돋보기 ====================
-    async function drawSingleOnCtx(ctx, w, h, includePhoto = false, includeGarments = true) {
+    async function drawSingleOnCtx(ctx, w, h, includePhoto = false, includeGarments = true, forceRawLayers = false) {
       ctx.fillStyle = state.tone === 'dark' ? '#1A1A1A' : '#F6F6F5';
       ctx.fillRect(0, 0, w, h);
+
+      const aiRes = (!forceRawLayers && includeGarments && state.studioMode === 'myphoto' && state.showAiResult)
+        ? state.aiResultBySlot[state.activeLookSlot]
+        : null;
+      if (aiRes) {
+        try {
+          const rImg = await loadImg(aiRes);
+          const ir = rImg.naturalWidth / Math.max(1, rImg.naturalHeight), br = w / Math.max(1, h);
+          let dw = w, dh = h;
+          if (ir > br) dh = w / ir; else dw = h * ir;
+          ctx.drawImage(rImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+          return;
+        } catch (_) {}
+      }
 
       if (includePhoto) {
         const p = getActiveUserPhoto();
         if (p) {
           try {
             const pImg = await loadImg(p.src);
-            const ir = pImg.naturalWidth / Math.max(1, pImg.naturalHeight);
-            const br = w / Math.max(1, h);
+            const ir = pImg.naturalWidth / Math.max(1, pImg.naturalHeight), br = w / Math.max(1, h);
             let dw = w, dh = h;
             if (ir > br) dh = w / ir; else dw = h * ir;
             ctx.save();
@@ -2290,11 +2491,9 @@
             drawWarpedGarmentOnCtx(ctx, img, bw, bh, item, 0, 0);
           } else {
             ctx.scale((item.scaleX || 1) * (item.flipX ? -1 : 1), 1);
-            const ir = img.naturalWidth / Math.max(1, img.naturalHeight);
-            const br = bw / Math.max(1, bh);
+            const ir = img.naturalWidth / Math.max(1, img.naturalHeight), br = bw / Math.max(1, bh);
             let dw = bw, dh = bh;
             if (ir > br) dh = bw / ir; else dw = bh * ir;
-
             if (item.slot === 'outer' && item.outerMode === 'open') {
               const sp = (bw * (item.outerGap || 28)) / 200;
               ctx.drawImage(img, 0, 0, img.naturalWidth / 2, img.naturalHeight, -dw / 2 - sp, -dh / 2, dw / 2, dh);
@@ -2355,13 +2554,13 @@
       ctx.save(); ctx.scale(sf, sf);
       for (let i = 0; i < slots.length; i++) {
         const k = slots[i];
+        state.activeLookSlot = k;
         state.placedItems = state.lookSlots[k] || [];
         ctx.save();
         ctx.translate(i * w, 0);
         ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
         await drawSingleOnCtx(ctx, w, h, withPhoto, true);
-        ctx.fillStyle = 'rgba(255,255,255,0.92)';
-        ctx.fillRect(10, 10, 48, 22);
+        ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(10, 10, 48, 22);
         ctx.strokeStyle = '#E8E8E6'; ctx.lineWidth = 1; ctx.strokeRect(10, 10, 48, 22);
         ctx.fillStyle = '#111111'; ctx.font = '600 11px Pretendard, sans-serif';
         ctx.fillText(`착장 ${k}`, 18, 25);
@@ -2421,8 +2620,7 @@
             ctx.restore();
             if (it.price || it.memo) {
               const txt = [it.price, it.memo].filter(Boolean).join(' · ');
-              ctx.fillStyle = 'rgba(255,255,255,0.92)';
-              ctx.fillRect(cx + 4, h - 26, colW - 8, 22);
+              ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(cx + 4, h - 26, colW - 8, 22);
               ctx.fillStyle = '#111111'; ctx.font = '500 10px Pretendard, sans-serif';
               ctx.fillText(txt.slice(0, 18), cx + 9, h - 12);
             }
@@ -2438,8 +2636,7 @@
     async function refreshLoupeBaseCanvas() {
       const wrap = document.getElementById('matchStageWrap');
       const w = wrap.clientWidth || 360, h = wrap.clientHeight || 430, sf = 2;
-      const c = document.createElement('canvas');
-      c.width = w * sf; c.height = h * sf;
+      const c = document.createElement('canvas'); c.width = w * sf; c.height = h * sf;
       const ctx = c.getContext('2d');
       ctx.save(); ctx.scale(sf, sf);
       await drawSingleOnCtx(ctx, w, h, state.studioMode === 'myphoto', true);
@@ -2457,12 +2654,8 @@
       box.classList.remove('hidden');
       box.style.left = `${Math.max(6, Math.min(r.width - 134, lx - 64))}px`;
       box.style.top = `${ly > 152 ? (ly - 144) : Math.min(r.height - 134, ly + 22)}px`;
-
-      const lc = document.getElementById('loupeCanvas');
-      const lctx = lc.getContext('2d');
-      const zoom = 2.5;
-      const sf = loupeBaseCanvas.width / Math.max(1, r.width);
-      const srcSize = (128 / zoom) * sf;
+      const lc = document.getElementById('loupeCanvas'), lctx = lc.getContext('2d');
+      const sf = loupeBaseCanvas.width / Math.max(1, r.width), srcSize = (128 / 2.5) * sf;
       lctx.clearRect(0, 0, lc.width, lc.height);
       lctx.fillStyle = state.tone === 'dark' ? '#1A1A1A' : '#F6F6F5';
       lctx.fillRect(0, 0, lc.width, lc.height);
@@ -2481,6 +2674,427 @@
       const u = URL.createObjectURL(blob), a = document.createElement('a');
       a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(u), 1000);
+    }
+
+    // ==================== 9-B. 2단계 실사 착샷 생성 & 배경 교체 엔진 ====================
+    const BG_PRESETS = [
+      { id: 'concrete', label: '콘크리트', prompt: 'minimalist Korean architectural concrete gallery studio with soft diffused daylight and clean floor' },
+      { id: 'hangang',  label: '한강 공원', prompt: 'sunny Han River park riverside walkway in Seoul with green trees, river water, and natural afternoon sunlight' },
+      { id: 'street',   label: '성수 스트릿', prompt: 'Seongsu-dong Seoul urban street with clean red brick wall, neutral sidewalk, and crisp natural daylight' },
+      { id: 'cafe',     label: '우드 카페', prompt: 'minimalist warm wood interior boutique cafe with soft window light and clean architectural lines' },
+      { id: 'beach',    label: '해변 노을', prompt: 'calm seaside breakwater at golden hour sunset with gentle warm backlight and ocean horizon' },
+      { id: 'custom',   label: '직접 사진', prompt: '' }
+    ];
+
+    const aiStudio = {
+      mode: 'tryon',
+      flags: { print: true, texture: true, seam: true, occlusion: true },
+      shade: 45, relight: 50, bgPreset: 'concrete',
+      customBgDataUrl: null, beforeUrl: null, afterUrl: null, previewView: 'after',
+      busyTimer: null, busyPct: 0, busyTarget: 0
+    };
+
+    function setAiBusy(show, title = '처리 중', pct = 20) {
+      const ov = document.getElementById('aiStudioBusy');
+      if (!show) {
+        clearInterval(aiStudio.busyTimer); aiStudio.busyTimer = null;
+        document.getElementById('aiBusyPct').textContent = '100%';
+        document.getElementById('aiBusyBar').style.width = '100%';
+        setTimeout(() => { ov.classList.add('hidden'); aiStudio.busyPct = 0; aiStudio.busyTarget = 0; }, 140);
+        return;
+      }
+      ov.classList.remove('hidden');
+      document.getElementById('aiBusyTitle').textContent = title;
+      aiStudio.busyTarget = Math.max(aiStudio.busyTarget, pct);
+      if (!aiStudio.busyTimer) {
+        aiStudio.busyPct = 6;
+        aiStudio.busyTimer = setInterval(() => {
+          if (aiStudio.busyPct < aiStudio.busyTarget) aiStudio.busyPct += Math.max(1, (aiStudio.busyTarget - aiStudio.busyPct) * 0.22);
+          else if (aiStudio.busyPct < 94) aiStudio.busyPct += 0.45;
+          const p = Math.min(98, Math.round(aiStudio.busyPct));
+          document.getElementById('aiBusyPct').textContent = `${p}%`;
+          document.getElementById('aiBusyBar').style.width = `${p}%`;
+        }, 80);
+      }
+    }
+
+    function renderAiStudioModalUI() {
+      const isTry = aiStudio.mode === 'tryon';
+      document.querySelectorAll('.aimode-btn').forEach(b => {
+        const a = b.dataset.aimode === aiStudio.mode;
+        b.className = `aimode-btn h-full border-b-2 ${a ? 'border-ink font-semibold text-ink' : 'border-transparent font-normal text-muted'}`;
+      });
+      document.getElementById('aiTryOnOptions').classList.toggle('hidden', !isTry);
+      document.getElementById('aiBgSwapOptions').classList.toggle('hidden', isTry);
+      document.getElementById('btnRunAiProcess').textContent = isTry ? '실사 생성' : '배경 교체';
+
+      const engName = state.aiConfig.engine === 'gemini' ? 'Gemini API' : (state.aiConfig.engine === 'proxy' ? '프록시 서버' : '온디바이스 무료');
+      document.getElementById('aiTryOnEngineTag').textContent = engName;
+      document.getElementById('aiBgEngineTag').textContent = engName;
+
+      document.querySelectorAll('.aiflag-btn').forEach(b => {
+        const on = Boolean(aiStudio.flags[b.dataset.aiflag]);
+        b.className = `aiflag-btn h-8 font-medium ${on ? 'bg-ink text-white' : 'hairline bg-white text-muted'}`;
+      });
+
+      const bgGrid = document.getElementById('aiBgPresetGrid');
+      bgGrid.innerHTML = BG_PRESETS.map(p => `<button data-bgpre="${p.id}" class="h-8 font-medium ${aiStudio.bgPreset === p.id ? 'bg-ink text-white' : 'hairline bg-white text-ink'}">${p.label}</button>`).join('');
+      bgGrid.querySelectorAll('[data-bgpre]').forEach(b => {
+        b.onclick = () => {
+          aiStudio.bgPreset = b.dataset.bgpre;
+          renderAiStudioModalUI();
+          if (aiStudio.bgPreset === 'custom') {
+            const inp = document.getElementById('inputBgPhotoFile'); inp.value = ''; inp.click();
+          }
+        };
+      });
+
+      const hasAfter = Boolean(aiStudio.afterUrl);
+      document.getElementById('aiPreviewToggleBar').classList.toggle('hidden', !hasAfter);
+      document.querySelectorAll('.aiprev-btn').forEach(b => {
+        const a = b.dataset.aiprev === aiStudio.previewView;
+        b.className = `aiprev-btn h-6 px-2 font-medium ${a ? 'bg-ink text-white' : 'hairline bg-white text-ink'}`;
+      });
+      document.getElementById('aiPreviewImg').src = (hasAfter && aiStudio.previewView === 'after') ? aiStudio.afterUrl : (aiStudio.beforeUrl || '');
+
+      const applyBtn = document.getElementById('btnApplyAiResult');
+      applyBtn.disabled = !hasAfter;
+      applyBtn.className = hasAfter ? 'h-10 bg-ink text-white text-[12px] font-medium' : 'h-10 hairline bg-white text-muted text-[12px] font-medium';
+    }
+
+    async function openAiStudio(mode) {
+      if (!getActiveUserPhoto()) return notify('내 사진 먼저 등록');
+      if (mode === 'tryon' && !state.placedItems.length) return notify('비교할 옷을 먼저 배치');
+      aiStudio.mode = mode; aiStudio.afterUrl = null; aiStudio.previewView = 'after';
+
+      const wrap = document.getElementById('matchStageWrap');
+      const w = wrap.clientWidth || 360, h = wrap.clientHeight || 430, sf = 2;
+      const c = document.createElement('canvas'); c.width = w * sf; c.height = h * sf;
+      const ctx = c.getContext('2d');
+      ctx.save(); ctx.scale(sf, sf);
+      await drawSingleOnCtx(ctx, w, h, true, true, mode === 'tryon');
+      ctx.restore();
+      aiStudio.beforeUrl = c.toDataURL('image/png');
+
+      renderAiStudioModalUI();
+      document.getElementById('aiStudioModal').classList.remove('hidden');
+    }
+
+    // (1) 온디바이스 실사 착샷 블렌딩 엔진 (음영 이식 · 자연광 동화 · 팔/손 자연 가림)
+    async function runOnDevicePhotorealTryOn() {
+      const wrap = document.getElementById('matchStageWrap');
+      const w = wrap.clientWidth || 360, h = wrap.clientHeight || 430, sf = 2;
+      const cw = w * sf, ch = h * sf;
+
+      setAiBusy(true, '체형 음영 분석 중', 28);
+      const baseC = document.createElement('canvas'); baseC.width = cw; baseC.height = ch;
+      const bCtx = baseC.getContext('2d', { willReadFrequently: true });
+      bCtx.save(); bCtx.scale(sf, sf);
+      await drawSingleOnCtx(bCtx, w, h, true, false, true);
+      bCtx.restore();
+
+      setAiBusy(true, '의류 디테일 합성 중', 58);
+      const garC = document.createElement('canvas'); garC.width = cw; garC.height = ch;
+      const gCtx = garC.getContext('2d', { willReadFrequently: true });
+      gCtx.save(); gCtx.scale(sf, sf);
+      for (const item of state.placedItems) {
+        const { left, top, bw, bh } = getMatchBox(item);
+        try {
+          const img = await loadImg(item.procImg);
+          gCtx.save();
+          gCtx.translate(left + bw / 2, top + bh / 2);
+          gCtx.rotate(((item.rotate || 0) * Math.PI) / 180);
+          gCtx.globalAlpha = (item.opacity ?? 100) / 100;
+          try { gCtx.filter = buildToneFilter(item, false); } catch (_) {}
+          if (hasActiveWarp(item)) {
+            gCtx.translate(-bw / 2, -bh / 2);
+            drawWarpedGarmentOnCtx(gCtx, img, bw, bh, item, 0, 0);
+          } else {
+            gCtx.scale((item.scaleX || 1) * (item.flipX ? -1 : 1), 1);
+            const ir = img.naturalWidth / Math.max(1, img.naturalHeight), br = bw / Math.max(1, bh);
+            let dw = bw, dh = bh; if (ir > br) dh = bw / ir; else dw = bh * ir;
+            gCtx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+          }
+          gCtx.restore();
+        } catch (_) {}
+      }
+      gCtx.restore();
+
+      const baseD = bCtx.getImageData(0, 0, cw, ch).data;
+      const garImgD = gCtx.getImageData(0, 0, cw, ch), gd = garImgD.data;
+      let lumSum = 0, rSum = 0, gSum = 0, bSum = 0, cnt = 0;
+      let minX = cw, maxX = 0, minY = ch, maxY = 0;
+      for (let y = 0; y < ch; y++) {
+        for (let x = 0; x < cw; x++) {
+          const idx = (y * cw + x) * 4;
+          if (gd[idx + 3] > 60) {
+            const br = baseD[idx], bg = baseD[idx + 1], bb = baseD[idx + 2];
+            lumSum += 0.299 * br + 0.587 * bg + 0.114 * bb;
+            rSum += br; gSum += bg; bSum += bb; cnt++;
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (y < minY) minY = y; if (y > maxY) maxY = y;
+          }
+        }
+      }
+      const meanLum = cnt ? lumSum / cnt : 128;
+      const tintR = ((cnt ? rSum / cnt : 128) - meanLum) / 255;
+      const tintG = ((cnt ? gSum / cnt : 128) - meanLum) / 255;
+      const tintB = ((cnt ? bSum / cnt : 128) - meanLum) / 255;
+      const shadeAmt = (aiStudio.shade / 100) * (aiStudio.flags.texture ? 0.52 : 0.32);
+      const relightAmt = (aiStudio.relight / 100) * 0.28;
+      const useOcc = Boolean(aiStudio.flags.occlusion);
+      const spanX = Math.max(1, maxX - minX), spanY = Math.max(1, maxY - minY);
+      const isSkin = (r, g, b) => {
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        return r > 92 && g > 40 && b > 22 && r > g && r > b && (r - g) > 12 && cb >= 76 && cb <= 128 && cr >= 132 && cr <= 174;
+      };
+
+      setAiBusy(true, '주름·조명 밀착 보정 중', 82);
+      for (let y = 0; y < ch; y++) {
+        for (let x = 0; x < cw; x++) {
+          const i = (y * cw + x) * 4, a = gd[i + 3];
+          if (a < 8) continue;
+          const br = baseD[i], bg = baseD[i + 1], bb = baseD[i + 2];
+          if (useOcc && isSkin(br, bg, bb)) {
+            const nx = (x - minX) / spanX, ny = (y - minY) / spanY;
+            if (nx < 0.22 || nx > 0.78 || ny < 0.16 || ny > 0.84) {
+              gd[i + 3] = Math.round(a * 0.12);
+              continue;
+            }
+          }
+          const bodyLum = 0.299 * br + 0.587 * bg + 0.114 * bb;
+          const mul = 1 + Math.max(-0.42, Math.min(0.32, (bodyLum - meanLum) / 215)) * shadeAmt;
+          gd[i]     = Math.max(0, Math.min(255, Math.round(gd[i] * mul + tintR * relightAmt * 180)));
+          gd[i + 1] = Math.max(0, Math.min(255, Math.round(gd[i + 1] * mul + tintG * relightAmt * 180)));
+          gd[i + 2] = Math.max(0, Math.min(255, Math.round(gd[i + 2] * mul + tintB * relightAmt * 180)));
+        }
+      }
+      gCtx.putImageData(garImgD, 0, 0);
+
+      const out = document.createElement('canvas'); out.width = cw; out.height = ch;
+      const oCtx = out.getContext('2d');
+      oCtx.drawImage(baseC, 0, 0);
+      oCtx.save(); oCtx.shadowColor = 'rgba(0,0,0,0.22)'; oCtx.shadowBlur = 12; oCtx.shadowOffsetY = 4;
+      oCtx.drawImage(garC, 0, 0);
+      oCtx.restore();
+      return out.toDataURL('image/png');
+    }
+
+    // (2) 에디토리얼 배경 렌더러 & 온디바이스 배경 교체 엔진
+    function drawProceduralBackdrop(ctx, w, h, presetId) {
+      if (presetId === 'concrete') {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#DCDCD8'); g.addColorStop(0.72, '#CACAC4'); g.addColorStop(0.721, '#BEBEB8'); g.addColorStop(1, '#A9A9A3');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(0,0,0,0.06)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, h * 0.72); ctx.lineTo(w, h * 0.72);
+        ctx.moveTo(w * 0.34, 0); ctx.lineTo(w * 0.34, h * 0.72); ctx.moveTo(w * 0.76, 0); ctx.lineTo(w * 0.76, h * 0.72); ctx.stroke();
+      } else if (presetId === 'hangang') {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#B9D3E6'); g.addColorStop(0.46, '#DCE8EF'); g.addColorStop(0.461, '#8FAFC2');
+        g.addColorStop(0.66, '#7C9CAD'); g.addColorStop(0.661, '#A9A9A4'); g.addColorStop(1, '#8D8D87');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(92,128,78,0.38)';
+        ctx.beginPath(); ctx.arc(w * 0.14, h * 0.44, w * 0.24, 0, Math.PI * 2); ctx.arc(w * 0.88, h * 0.40, w * 0.26, 0, Math.PI * 2); ctx.fill();
+      } else if (presetId === 'street') {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#D4D0C8'); g.addColorStop(0.68, '#BEB8AE'); g.addColorStop(0.681, '#9E9B95'); g.addColorStop(1, '#7D7B76');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(138,86,68,0.22)'; ctx.fillRect(w * 0.58, 0, w * 0.42, h * 0.68);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, h * 0.76); ctx.lineTo(w, h * 0.69); ctx.stroke();
+      } else if (presetId === 'cafe') {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#EFE7DC'); g.addColorStop(0.55, '#DFD1BE'); g.addColorStop(1, '#C5B097');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(255,250,242,0.45)'; ctx.fillRect(w * 0.08, h * 0.08, w * 0.32, h * 0.54);
+      } else {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#D6B99E'); g.addColorStop(0.45, '#E9CDB2'); g.addColorStop(0.56, '#7E96AA');
+        g.addColorStop(0.74, '#6A7F91'); g.addColorStop(1, '#A99C8E');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      }
+    }
+
+    async function runOnDeviceBackgroundSwap() {
+      const srcImg = await loadImg(aiStudio.beforeUrl);
+      const cw = srcImg.naturalWidth, ch = srcImg.naturalHeight;
+      const srcC = document.createElement('canvas'); srcC.width = cw; srcC.height = ch;
+      srcC.getContext('2d').drawImage(srcImg, 0, 0);
+
+      setAiBusy(true, '인물·착장 영역 분리 중', 25);
+      let fgC = null;
+      try {
+        if (!aiLib) {
+          try { aiLib = await import('https://esm.sh/@imgly/background-removal@1.4.5'); }
+          catch (_) { aiLib = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm'); }
+        }
+        const removeBg = aiLib.removeBackground || aiLib.default;
+        if (typeof removeBg === 'function') {
+          const blob = await new Promise(r => srcC.toBlob(r, 'image/png'));
+          const outBlob = await removeBg(blob, {
+            model: 'small',
+            progress: (_, cur, tot) => { if (tot > 0) setAiBusy(true, '인물·착장 영역 분리 중', Math.min(86, Math.max(30, Math.round((cur / tot) * 100)))); }
+          });
+          const u = URL.createObjectURL(outBlob), im = await loadImg(u); URL.revokeObjectURL(u);
+          fgC = document.createElement('canvas'); fgC.width = cw; fgC.height = ch;
+          fgC.getContext('2d').drawImage(im, 0, 0, cw, ch);
+        }
+      } catch (_) {}
+      if (!fgC) fgC = fastEdgeCutoutCanvas(srcC);
+      defringeCanvas(fgC);
+
+      setAiBusy(true, '배경 및 조명 합성 중', 92);
+      const out = document.createElement('canvas'); out.width = cw; out.height = ch;
+      const ctx = out.getContext('2d');
+
+      if (aiStudio.bgPreset === 'custom' && aiStudio.customBgDataUrl) {
+        const bgIm = await loadImg(aiStudio.customBgDataUrl);
+        const s = Math.max(cw / bgIm.naturalWidth, ch / bgIm.naturalHeight);
+        const bw = bgIm.naturalWidth * s, bh = bgIm.naturalHeight * s;
+        ctx.save(); try { ctx.filter = 'blur(1.5px)'; } catch (_) {}
+        ctx.drawImage(bgIm, (cw - bw) / 2, (ch - bh) / 2, bw, bh); ctx.restore();
+      } else {
+        drawProceduralBackdrop(ctx, cw, ch, aiStudio.bgPreset);
+      }
+
+      const fd = fgC.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, cw, ch).data;
+      let fMinX = cw, fMaxX = 0, fMaxY = 0;
+      for (let y = Math.floor(ch * 0.4); y < ch; y += 2) {
+        for (let x = 0; x < cw; x += 2) {
+          if (fd[(y * cw + x) * 4 + 3] > 120) {
+            if (x < fMinX) fMinX = x; if (x > fMaxX) fMaxX = x; if (y > fMaxY) fMaxY = y;
+          }
+        }
+      }
+      if (fMaxY > ch * 0.5 && fMaxX > fMinX) {
+        ctx.save();
+        const rx = Math.max(20, (fMaxX - fMinX) * 0.42);
+        const grad = ctx.createRadialGradient((fMinX + fMaxX) / 2, fMaxY, 4, (fMinX + fMaxX) / 2, fMaxY, rx);
+        grad.addColorStop(0, 'rgba(0,0,0,0.32)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad; ctx.beginPath();
+        ctx.ellipse((fMinX + fMaxX) / 2, fMaxY, rx, Math.max(8, rx * 0.18), 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.restore();
+      }
+
+      ctx.save();
+      const sfMap = { concrete: 'contrast(1.03) saturate(0.95)', hangang: 'brightness(1.03) saturate(1.04)', street: 'contrast(1.04)', cafe: 'sepia(0.08) brightness(0.99)', beach: 'sepia(0.12) saturate(1.06)', custom: 'none' };
+      try { ctx.filter = sfMap[aiStudio.bgPreset] || 'none'; } catch (_) {}
+      ctx.drawImage(fgC, 0, 0); ctx.restore();
+      return out.toDataURL('image/png');
+    }
+
+    // (3) 생성형 AI API / 프록시 서버 호출 (Gemini Image Editing)
+    function dataUrlToBase64Part(url) {
+      const m = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(url || '');
+      return m ? { mimeType: m[1], data: m[2] } : null;
+    }
+
+    async function callGenerativeAiEngine(mode) {
+      const cfg = state.aiConfig, parts = [];
+      let prompt = '';
+      if (mode === 'tryon') {
+        const p = getActiveUserPhoto(), details = [];
+        if (aiStudio.flags.print) details.push('preserve exact graphic prints, typography, and logo placement without distortion');
+        if (aiStudio.flags.texture) details.push('preserve exact fabric knit, ribbing, lace, and eyelet punching textures');
+        if (aiStudio.flags.seam) details.push('preserve exact shoulder seam line, neckline, sleeve silhouette, and garment length');
+        if (aiStudio.flags.occlusion) details.push('render realistic natural fabric folds, body-contour shadows, and natural foreground occlusion where arms, hands, or hair overlap the garment');
+        prompt = `Photorealistic virtual try-on fashion photo editing. Image 1 is the target person photo. Image 2 is the placement guide. Subsequent image(s) are the original garment cutouts to wear. Keep the person's exact face, hair, body shape, pose, skin tone, and background identical to Image 1. Dress the person naturally like a real Korean fashion editorial photo, ${details.join(', ')}. Match lighting and shadows seamlessly.`;
+        const p1 = dataUrlToBase64Part(p.src), p2 = dataUrlToBase64Part(aiStudio.beforeUrl);
+        if (p1) parts.push({ inlineData: p1 });
+        if (p2) parts.push({ inlineData: p2 });
+        state.placedItems.slice(0, 3).forEach(it => { const gp = dataUrlToBase64Part(it.procImg); if (gp) parts.push({ inlineData: gp }); });
+      } else {
+        const presetObj = BG_PRESETS.find(x => x.id === aiStudio.bgPreset) || BG_PRESETS[0];
+        const targetScene = (document.getElementById('inputAiBgPrompt').value || '').trim() || presetObj.prompt || 'clean minimalist editorial studio background';
+        prompt = `Photorealistic background replacement for a fashion lookbook photo. Keep the person's face, body, pose, hairstyle, and every clothing item and fabric detail from Image 1 100% identical. Replace ONLY the background with: ${targetScene}. Relight the subject subtly to match the new environment naturally and add soft floor shadows.`;
+        const p1 = dataUrlToBase64Part(aiStudio.beforeUrl);
+        if (p1) parts.push({ inlineData: p1 });
+        if (aiStudio.bgPreset === 'custom' && aiStudio.customBgDataUrl) {
+          const bp = dataUrlToBase64Part(aiStudio.customBgDataUrl);
+          if (bp) { parts.push({ inlineData: bp }); prompt += ' Use Image 2 as the exact target background environment.'; }
+        }
+      }
+
+      setAiBusy(true, 'AI 실사 생성 요청 중', 45);
+      if (cfg.engine === 'proxy') {
+        if (!cfg.proxyUrl) throw new Error('프록시 URL 미입력');
+        const resp = await fetch(cfg.proxyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode, prompt, images: parts.map(x => x.inlineData) }) });
+        if (!resp.ok) throw new Error(`서버 오류 (${resp.status})`);
+        const json = await resp.json();
+        const outUrl = json.imageDataUrl || (json.imageBase64 ? `data:image/png;base64,${json.imageBase64}` : null);
+        if (!outUrl) throw new Error('이미지 응답 없음');
+        return outUrl;
+      }
+      if (!cfg.apiKey) throw new Error('API 키 미입력');
+      const model = (cfg.model || 'gemini-2.5-flash-image').trim();
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, ...parts] }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } })
+      });
+      if (!resp.ok) throw new Error(`API 오류 (${resp.status})`);
+      const data = await resp.json();
+      const imgPart = (data?.candidates?.[0]?.content?.parts || []).find(pt => pt.inlineData && pt.inlineData.data);
+      if (!imgPart) throw new Error('생성 이미지 없음');
+      return `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+    }
+
+    function initAiStudioEvents() {
+      document.getElementById('btnOpenAiTryOn').onclick = () => openAiStudio('tryon');
+      document.getElementById('btnOpenAiBgSwap').onclick = () => openAiStudio('bgswap');
+      document.getElementById('btnCloseAiStudio').onclick = () => document.getElementById('aiStudioModal').classList.add('hidden');
+      document.getElementById('btnToggleAiResultView').onclick = () => {
+        state.showAiResult = !state.showAiResult;
+        renderStageBackground(); syncStudioPanels();
+        if (state.loupeMode) refreshLoupeBaseCanvas();
+      };
+      document.getElementById('btnClearAiResult').onclick = () => {
+        state.aiResultBySlot[state.activeLookSlot] = null; state.showAiResult = true;
+        renderStageBackground(); renderMatchItems(); syncStudioPanels(); notify('결과 해제됨');
+      };
+      document.querySelectorAll('.aimode-btn').forEach(b => { b.onclick = () => openAiStudio(b.dataset.aimode); });
+      document.querySelectorAll('.aiflag-btn').forEach(b => { b.onclick = () => { aiStudio.flags[b.dataset.aiflag] = !aiStudio.flags[b.dataset.aiflag]; renderAiStudioModalUI(); }; });
+      document.querySelectorAll('.aiprev-btn').forEach(b => { b.onclick = () => { aiStudio.previewView = b.dataset.aiprev; renderAiStudioModalUI(); }; });
+      document.getElementById('rngAiShade').oninput = (e) => { aiStudio.shade = Number(e.target.value); document.getElementById('valAiShade').textContent = `${aiStudio.shade}%`; };
+      document.getElementById('rngAiRelight').oninput = (e) => { aiStudio.relight = Number(e.target.value); document.getElementById('valAiRelight').textContent = `${aiStudio.relight}%`; };
+      document.getElementById('inputBgPhotoFile').onchange = (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = (ev) => { aiStudio.customBgDataUrl = ev.target.result; notify('배경 사진 선택됨'); }; r.readAsDataURL(f);
+      };
+      document.getElementById('btnRunAiProcess').onclick = async () => {
+        try {
+          let outUrl = null;
+          if (state.aiConfig.engine === 'gemini' || state.aiConfig.engine === 'proxy') {
+            try { outUrl = await callGenerativeAiEngine(aiStudio.mode); }
+            catch (err) {
+              notify(`${err.message} · 온디바이스 대체`);
+              outUrl = aiStudio.mode === 'tryon' ? await runOnDevicePhotorealTryOn() : await runOnDeviceBackgroundSwap();
+            }
+          } else {
+            outUrl = aiStudio.mode === 'tryon' ? await runOnDevicePhotorealTryOn() : await runOnDeviceBackgroundSwap();
+          }
+          aiStudio.afterUrl = outUrl; aiStudio.previewView = 'after';
+          setAiBusy(false); renderAiStudioModalUI(); notify('완료됨');
+        } catch (err) { setAiBusy(false); notify(err.message || '처리 실패'); }
+      };
+      document.getElementById('btnApplyAiResult').onclick = () => {
+        if (!aiStudio.afterUrl) return;
+        state.aiResultBySlot[state.activeLookSlot] = aiStudio.afterUrl;
+        state.showAiResult = true; state.selectedId = null; state.warpMode = false;
+        document.getElementById('aiStudioModal').classList.add('hidden');
+        renderStageBackground(); renderMatchItems(); syncStudioPanels();
+        if (state.loupeMode) refreshLoupeBaseCanvas();
+        notify(`착장 ${state.activeLookSlot} 적용됨`);
+      };
+      document.querySelectorAll('.aieng-btn').forEach(b => { b.onclick = () => { state.aiConfig.engine = b.dataset.aieng; syncSettingsUI(); }; });
+      document.getElementById('btnSaveAiConfig').onclick = async () => {
+        state.aiConfig.apiKey = (document.getElementById('inputAiApiKey').value || '').trim();
+        state.aiConfig.model = (document.getElementById('inputAiModel').value || 'gemini-2.5-flash-image').trim();
+        state.aiConfig.proxyUrl = (document.getElementById('inputAiProxyUrl').value || '').trim();
+        await DB.setPref('aiConfig', state.aiConfig);
+        syncSettingsUI(); notify('엔진 설정 저장됨');
+      };
     }
 
     // ==================== 10. 뷰 전환 및 이벤트 바인딩 ====================
@@ -2505,55 +3119,39 @@
 
     function openUserPhotoPicker() {
       if (state.userPhotos.length >= 6) return notify('최대 6장');
-      const i = document.getElementById('inputUserPhotoFile');
-      i.value = ''; i.click();
+      const i = document.getElementById('inputUserPhotoFile'); i.value = ''; i.click();
     }
 
     function openGarmentPicker(target = 'match', colIdx = 0) {
       uploadContext = { target, colIdx };
-      const i = document.getElementById('inputGarmentFile');
-      i.value = ''; i.click();
+      const i = document.getElementById('inputGarmentFile'); i.value = ''; i.click();
     }
 
     function bindEvents() {
-      // 하단 내비게이션
       document.querySelectorAll('.nav-btn').forEach(b => { b.onclick = () => switchView(b.dataset.nav); });
 
-      // 상단 헤더
       document.getElementById('btnHeaderUpload').onclick = () => {
         if (state.studioMode === 'split') {
           let idx = state.activeSplitCol;
           if (idx < 0 || idx >= state.splitCols) idx = Math.max(0, state.splitItems.slice(0, state.splitCols).findIndex(x => !x));
           openGarmentPicker('split', idx);
-        } else {
-          openGarmentPicker('match', 0);
-        }
+        } else openGarmentPicker('match', 0);
       };
       document.getElementById('btnHeaderReset').onclick = () => {
         if (state.studioMode === 'split') {
-          state.splitItems = [null, null, null, null];
-          state.activeSplitCol = -1;
-          renderSplitView();
+          state.splitItems = [null, null, null, null]; state.activeSplitCol = -1; renderSplitView();
         } else {
-          state.placedItems = [];
-          state.lookSlots[state.activeLookSlot] = state.placedItems;
-          state.selectedId = null;
-          state.warpMode = false;
-          renderMatchItems();
+          state.placedItems = []; state.lookSlots[state.activeLookSlot] = state.placedItems;
+          state.aiResultBySlot[state.activeLookSlot] = null; state.selectedId = null; state.warpMode = false;
+          renderStageBackground(); renderMatchItems();
         }
-        syncStudioPanels();
-        notify('초기화됨');
+        syncStudioPanels(); notify('초기화됨');
       };
 
-      // 스튜디오 모드 & 톤
       document.querySelectorAll('.smode-btn').forEach(b => {
         b.onclick = () => {
-          state.studioMode = b.dataset.smode;
-          state.selectedId = null;
-          state.activeSplitCol = -1;
-          state.adjustPhotoMode = false;
-          state.warpMode = false;
-          state.loupeMode = false;
+          state.studioMode = b.dataset.smode; state.selectedId = null; state.activeSplitCol = -1;
+          state.adjustPhotoMode = false; state.warpMode = false; state.loupeMode = false;
           document.getElementById('loupeBox').classList.add('hidden');
           renderStageBackground();
           state.studioMode === 'split' ? renderSplitView() : renderMatchItems();
@@ -2562,23 +3160,18 @@
       });
       document.querySelectorAll('.tone-btn').forEach(b => {
         b.onclick = () => {
-          state.tone = b.dataset.tone;
-          renderStageBackground();
-          state.studioMode === 'split' ? renderSplitView() : renderMatchItems();
-          syncStudioPanels();
+          state.tone = b.dataset.tone; renderStageBackground();
+          state.studioMode === 'split' ? renderSplitView() : renderMatchItems(); syncStudioPanels();
         };
       });
 
-      // 착장 A/B/C & 돋보기 & 비교선 & 기준선
       document.querySelectorAll('.lslot-btn').forEach(b => { b.onclick = () => switchLookSlot(b.dataset.lslot); });
       document.getElementById('btnLookPrev').onclick = () => {
-        const list = getActiveLookSlotsList();
-        if (list.length < 2) return;
+        const list = getActiveLookSlotsList(); if (list.length < 2) return;
         switchLookSlot(list[(list.indexOf(state.activeLookSlot) - 1 + list.length) % list.length]);
       };
       document.getElementById('btnLookNext').onclick = () => {
-        const list = getActiveLookSlotsList();
-        if (list.length < 2) return;
+        const list = getActiveLookSlotsList(); if (list.length < 2) return;
         switchLookSlot(list[(list.indexOf(state.activeLookSlot) + 1) % list.length]);
       };
 
@@ -2587,14 +3180,9 @@
         if (state.loupeMode) {
           state.adjustPhotoMode = false; state.wipeMode = false; state.warpMode = false; state.selectedId = null;
           renderStageBackground(); renderMatchItems(); syncStudioPanels();
-          await refreshLoupeBaseCanvas();
-          notify('화면을 눌러 2.5x 검수');
-        } else {
-          document.getElementById('loupeBox').classList.add('hidden');
-          syncStudioPanels();
-        }
+          await refreshLoupeBaseCanvas(); notify('화면을 눌러 2.5x 검수');
+        } else { document.getElementById('loupeBox').classList.add('hidden'); syncStudioPanels(); }
       };
-
       document.getElementById('btnToggleWipe').onclick = () => {
         if (!getActiveUserPhoto()) return notify('사진 먼저 등록');
         state.wipeMode = !state.wipeMode;
@@ -2607,26 +3195,19 @@
         if (state.adjustPhotoMode) { state.wipeMode = false; state.loupeMode = false; state.selectedId = null; document.getElementById('loupeBox').classList.add('hidden'); }
         renderStageBackground(); renderMatchItems(); syncStudioPanels();
       };
-      document.getElementById('btnDonePhotoEdit').onclick = () => {
-        state.adjustPhotoMode = false; savePhotosPref(); renderStageBackground(); syncStudioPanels();
-      };
+      document.getElementById('btnDonePhotoEdit').onclick = () => { state.adjustPhotoMode = false; savePhotosPref(); renderStageBackground(); syncStudioPanels(); };
       document.getElementById('btnResetAnchors').onclick = () => {
         const p = getActiveUserPhoto(); if (!p) return;
-        p.x = 0; p.y = 0; p.scale = 1; p.shoulderY = 24; p.waistY = 52;
-        savePhotosPref(); renderStageBackground();
+        p.x = 0; p.y = 0; p.scale = 1; p.shoulderY = 24; p.waistY = 52; savePhotosPref(); renderStageBackground();
       };
       document.getElementById('rngStagePhotoScale').oninput = (e) => {
         const p = getActiveUserPhoto(); if (!p) return;
-        p.scale = Number(e.target.value) / 100;
-        document.getElementById('valStagePhotoScale').textContent = `${e.target.value}%`;
-        renderStageBackground();
+        p.scale = Number(e.target.value) / 100; document.getElementById('valStagePhotoScale').textContent = `${e.target.value}%`; renderStageBackground();
       };
       document.getElementById('btnQuickAddPhoto').onclick = openUserPhotoPicker;
 
-      // 어깨/허리 기준선 드래그
       const bindAnchorLine = (elId, key) => {
-        const el = document.getElementById(elId);
-        let d = false;
+        const el = document.getElementById(elId); let d = false;
         el.addEventListener('pointerdown', (e) => { e.stopPropagation(); d = true; el.setPointerCapture(e.pointerId); });
         el.addEventListener('pointermove', (e) => {
           if (!d) return;
@@ -2641,38 +3222,31 @@
       bindAnchorLine('shoulderGuideLine', 'shoulderY');
       bindAnchorLine('waistGuideLine', 'waistY');
 
-      // 전/후 와이프 핸들 드래그
-      const wHandle = document.getElementById('wipeHandle');
-      let wDrag = false;
+      // 전/후 와이프 핸들 (일반 레이어 및 실사 결과 레이어 동시 반영)
+      const wHandle = document.getElementById('wipeHandle'); let wDrag = false;
       wHandle.addEventListener('pointerdown', (e) => { e.stopPropagation(); wDrag = true; wHandle.setPointerCapture(e.pointerId); });
       wHandle.addEventListener('pointermove', (e) => {
         if (!wDrag) return;
         const r = document.getElementById('matchStageWrap').getBoundingClientRect();
         state.wipePct = Math.max(5, Math.min(95, ((e.clientX - r.left) / Math.max(1, r.width)) * 100));
+        const clip = `inset(0 0 0 ${state.wipePct}%)`;
         document.getElementById('wipeOverlay').style.left = `${state.wipePct}%`;
-        document.getElementById('garmentsLayer').style.clipPath = `inset(0 0 0 ${state.wipePct}%)`;
+        document.getElementById('garmentsLayer').style.clipPath = clip;
+        document.getElementById('aiResultLayer').style.clipPath = clip;
       });
       const stopW = () => { wDrag = false; };
       wHandle.addEventListener('pointerup', stopW); wHandle.addEventListener('pointercancel', stopW);
 
-      // 단일 캔버스: 돋보기 / 내 사진 드래그 / 빈 곳 터치 선택 해제
       const stageWrap = document.getElementById('matchStageWrap');
       let pDrag = false, pSx = 0, pSy = 0, pOx = 0, pOy = 0, louping = false;
       stageWrap.addEventListener('pointerdown', (e) => {
-        if (state.loupeMode) {
-          louping = true; stageWrap.setPointerCapture(e.pointerId);
-          updateLoupeAt(e.clientX, e.clientY);
-          return;
-        }
+        if (state.loupeMode) { louping = true; stageWrap.setPointerCapture(e.pointerId); updateLoupeAt(e.clientX, e.clientY); return; }
         if (state.adjustPhotoMode && getActiveUserPhoto()) {
-          const p = getActiveUserPhoto();
-          pDrag = true; pSx = e.clientX; pSy = e.clientY; pOx = p.x || 0; pOy = p.y || 0;
-          stageWrap.setPointerCapture(e.pointerId);
-          return;
+          const p = getActiveUserPhoto(); pDrag = true; pSx = e.clientX; pSy = e.clientY; pOx = p.x || 0; pOy = p.y || 0;
+          stageWrap.setPointerCapture(e.pointerId); return;
         }
         if (e.target.id === 'matchStageWrap' || e.target.id === 'garmentsLayer') {
-          state.selectedId = null; state.warpMode = false;
-          renderMatchItems(); syncStudioPanels();
+          state.selectedId = null; state.warpMode = false; renderMatchItems(); syncStudioPanels();
         }
       });
       stageWrap.addEventListener('pointermove', (e) => {
@@ -2687,68 +3261,43 @@
         if (louping) { louping = false; document.getElementById('loupeBox').classList.add('hidden'); }
         if (pDrag) { pDrag = false; savePhotosPref(); }
       };
-      stageWrap.addEventListener('pointerup', endPDrag);
-      stageWrap.addEventListener('pointercancel', endPDrag);
+      stageWrap.addEventListener('pointerup', endPDrag); stageWrap.addEventListener('pointercancel', endPDrag);
 
-      // 나란히 비교 상단 바
       document.querySelectorAll('.scol-btn').forEach(b => {
-        b.onclick = () => {
-          state.splitCols = Number(b.dataset.scols);
-          if (state.activeSplitCol >= state.splitCols) state.activeSplitCol = -1;
-          renderSplitView(); syncStudioPanels();
-        };
+        b.onclick = () => { state.splitCols = Number(b.dataset.scols); if (state.activeSplitCol >= state.splitCols) state.activeSplitCol = -1; renderSplitView(); syncStudioPanels(); };
       });
       document.getElementById('btnSplitTogglePhoto').onclick = () => { state.splitUsePhoto = !state.splitUsePhoto; renderSplitView(); syncStudioPanels(); };
       document.getElementById('btnSplitToggleSync').onclick = () => { state.splitSync = !state.splitSync; syncStudioPanels(); };
-      document.getElementById('btnSplitExport').onclick = async () => {
-        const c = await renderSplitComposite();
-        await saveCanvasFile(c, `myfit_split_${Date.now()}.png`);
-        notify('저장됨');
-      };
+      document.getElementById('btnSplitExport').onclick = async () => { await saveCanvasFile(await renderSplitComposite(), `myfit_split_${Date.now()}.png`); notify('저장됨'); };
 
-      // 저장 액션들
       document.getElementById('btnDownloadClean').onclick = async () => {
-        const c = await renderSingleComposite(state.studioMode === 'myphoto' && Boolean(getActiveUserPhoto()));
-        await saveCanvasFile(c, `myfit_${Date.now()}.png`);
-        notify('저장됨');
+        await saveCanvasFile(await renderSingleComposite(state.studioMode === 'myphoto' && Boolean(getActiveUserPhoto())), `myfit_${Date.now()}.png`); notify('저장됨');
       };
-      document.getElementById('btnExportBeforeAfter').onclick = async () => {
-        const c = await renderBeforeAfterComposite();
-        await saveCanvasFile(c, `myfit_ba_${Date.now()}.png`);
-        notify('저장됨');
-      };
+      document.getElementById('btnExportBeforeAfter').onclick = async () => { await saveCanvasFile(await renderBeforeAfterComposite(), `myfit_ba_${Date.now()}.png`); notify('저장됨'); };
       document.getElementById('btnExportABC').onclick = async () => {
-        const c = await renderLookSlotsComposite();
-        if (!c) return notify('2개 이상 착장 필요');
-        await saveCanvasFile(c, `myfit_abc_${Date.now()}.png`);
-        notify('저장됨');
+        const c = await renderLookSlotsComposite(); if (!c) return notify('2개 이상 착장 필요');
+        await saveCanvasFile(c, `myfit_abc_${Date.now()}.png`); notify('저장됨');
       };
       document.getElementById('btnSaveLookbook').onclick = async () => {
-        if (!state.placedItems.length) return notify('배치된 옷 없음');
+        const curAi = state.aiResultBySlot[state.activeLookSlot];
+        if (!state.placedItems.length && !curAi) return notify('배치된 옷 없음');
         const c = await renderSingleComposite(state.studioMode === 'myphoto' && Boolean(getActiveUserPhoto()));
         const d = new Date();
-        const look = {
+        await DB.put('looks', {
           id: `lk_${Date.now()}`,
           date: `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`,
-          mode: state.studioMode,
-          thumb: c.toDataURL('image/jpeg', 0.85),
-          items: JSON.parse(JSON.stringify(state.placedItems)),
-          ts: Date.now()
-        };
-        await DB.put('looks', look);
-        state.looks = await DB.getAll('looks');
-        notify('룩북 저장됨');
+          mode: state.studioMode, thumb: c.toDataURL('image/jpeg', 0.85),
+          items: JSON.parse(JSON.stringify(state.placedItems)), aiResult: curAi || null, ts: Date.now()
+        });
+        state.looks = await DB.getAll('looks'); notify('룩북 저장됨');
       };
 
-      // 초기 업로드 패널
       document.getElementById('btnInitialCapture').onclick = () => openGarmentPicker(state.studioMode === 'split' ? 'split' : 'match', 0);
       document.getElementById('btnInitialCloset').onclick = () => switchView('closet');
 
-      // 세부 패널 닫기 & 원클릭 보정
       const closeDetail = () => {
         state.selectedId = null; state.warpMode = false;
-        if (state.studioMode === 'split') { state.activeSplitCol = -1; renderSplitView(); }
-        else renderMatchItems();
+        if (state.studioMode === 'split') { state.activeSplitCol = -1; renderSplitView(); } else renderMatchItems();
         syncStudioPanels();
       };
       document.getElementById('btnCloseDetail').onclick = closeDetail;
@@ -2756,61 +3305,34 @@
       document.getElementById('btnSplitSwapCloset').onclick = () => { if (state.activeSplitCol >= 0) openClosetPickerForSplit(state.activeSplitCol); };
       document.getElementById('btnAutoToneMatch').onclick = () => { const it = getActiveItem(); if (it) autoMatchLightingToUserPhoto(it); };
       document.getElementById('btnSplitAutoTone').onclick = () => { const it = getActiveItem(); if (it) autoMatchLightingToUserPhoto(it); };
-
-      document.getElementById('btnToggleWarp').onclick = () => {
-        const it = getActiveItem(); if (!it) return;
-        if (!it.warp) it.warp = createDefaultWarp();
-        state.warpMode = !state.warpMode;
-        renderMatchItems(); syncStudioPanels();
-      };
-      document.getElementById('btnResetWarp').onclick = () => {
-        const it = getActiveItem(); if (!it) return;
-        it.warp = createDefaultWarp();
-        renderMatchItems(); syncStudioPanels();
-      };
+      document.getElementById('btnToggleWarp').onclick = () => { const it = getActiveItem(); if (!it) return; if (!it.warp) it.warp = createDefaultWarp(); state.warpMode = !state.warpMode; renderMatchItems(); syncStudioPanels(); };
+      document.getElementById('btnResetWarp').onclick = () => { const it = getActiveItem(); if (!it) return; it.warp = createDefaultWarp(); renderMatchItems(); syncStudioPanels(); };
       document.getElementById('btnFrontalRectify').onclick = async () => {
         const it = getActiveItem(); if (!it) return;
         const im = await loadImg(it.procImg);
-        const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
-        c.getContext('2d').drawImage(im, 0, 0);
+        const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
         let oc = null;
         if (it.alignedOrigImg) {
-          try {
-            const oim = await loadImg(it.alignedOrigImg);
-            oc = document.createElement('canvas'); oc.width = c.width; oc.height = c.height;
-            oc.getContext('2d').drawImage(oim, 0, 0, c.width, c.height);
-          } catch (_) {}
+          try { const oim = await loadImg(it.alignedOrigImg); oc = document.createElement('canvas'); oc.width = c.width; oc.height = c.height; oc.getContext('2d').drawImage(oim, 0, 0, c.width, c.height); } catch (_) {}
         }
         const res = frontalRectifyCanvas(c, oc);
         it.procImg = compressCanvas(res.canvas, 820);
         if (res.orig) it.alignedOrigImg = compressCanvas(res.orig, 820);
         it.aspect = res.canvas.width / Math.max(1, res.canvas.height);
-        renderMatchItems();
-        notify('정면 보정됨');
+        renderMatchItems(); notify('정면 보정됨');
       };
 
       document.querySelectorAll('.bmode-btn').forEach(b => {
-        b.onclick = () => {
-          const it = getActiveItem(); if (!it) return;
-          it.blendMode = b.dataset.bmode;
-          state.studioMode === 'split' ? renderSplitView() : renderMatchItems();
-          syncStudioPanels();
-        };
+        b.onclick = () => { const it = getActiveItem(); if (!it) return; it.blendMode = b.dataset.bmode; state.studioMode === 'split' ? renderSplitView() : renderMatchItems(); syncStudioPanels(); };
       });
 
-      // 수치 슬라이더 바인딩
       const bindItemRange = (elId, key, valId, suf, mult = 1) => {
         document.getElementById(elId).oninput = (e) => {
           const it = getActiveItem(); if (!it) return;
-          const v = Number(e.target.value);
-          document.getElementById(valId).textContent = `${v}${suf}`;
+          const v = Number(e.target.value); document.getElementById(valId).textContent = `${v}${suf}`;
           if (state.studioMode === 'split' && state.splitSync && (key === 'scale' || key === 'scaleX' || key === 'rotate')) {
-            for (let k = 0; k < state.splitCols; k++) {
-              if (state.splitItems[k]) state.splitItems[k][key] = v * mult;
-            }
-          } else {
-            it[key] = v * mult;
-          }
+            for (let k = 0; k < state.splitCols; k++) if (state.splitItems[k]) state.splitItems[k][key] = v * mult;
+          } else it[key] = v * mult;
           state.studioMode === 'split' ? renderSplitView() : renderMatchItems();
         };
       };
@@ -2824,86 +3346,44 @@
       bindItemRange('rangeSaturatePct', 'saturate', 'valSaturatePct', '%', 1);
       bindItemRange('rangeShadowPct', 'shadow', 'valShadowPct', '%', 1);
 
-      // 아우터 착용 방식
-      document.querySelectorAll('.omode-btn').forEach(b => {
-        b.onclick = () => {
-          const it = getActiveItem(); if (!it) return;
-          it.outerMode = b.dataset.omode;
-          renderMatchItems(); syncStudioPanels();
-        };
-      });
-      document.getElementById('rangeOuterGap').oninput = (e) => {
-        const it = getActiveItem(); if (!it) return;
-        it.outerGap = Number(e.target.value);
-        document.getElementById('valOuterGap').textContent = `${it.outerGap}%`;
-        renderMatchItems();
-      };
+      document.querySelectorAll('.omode-btn').forEach(b => { b.onclick = () => { const it = getActiveItem(); if (!it) return; it.outerMode = b.dataset.omode; renderMatchItems(); syncStudioPanels(); }; });
+      document.getElementById('rangeOuterGap').oninput = (e) => { const it = getActiveItem(); if (!it) return; it.outerGap = Number(e.target.value); document.getElementById('valOuterGap').textContent = `${it.outerGap}%`; renderMatchItems(); };
 
-      // 가격·메모 실시간 동기화
       const syncMetaInput = (elId, key) => {
         document.getElementById(elId).oninput = (e) => {
           const it = getActiveItem(); if (!it) return;
           it[key] = e.target.value;
-          if (it.wardrobeId) {
-            const wIt = state.wardrobe.find(w => w.id === it.wardrobeId);
-            if (wIt) { wIt[key] = e.target.value; DB.put('wardrobe', wIt); }
-          }
+          if (it.wardrobeId) { const wIt = state.wardrobe.find(w => w.id === it.wardrobeId); if (wIt) { wIt[key] = e.target.value; DB.put('wardrobe', wIt); } }
           if (state.studioMode === 'split') renderSplitView();
         };
       };
       syncMetaInput('inputItemPrice', 'price');
       syncMetaInput('inputItemMemo', 'memo');
 
-      // 하단 4대 도구
       document.getElementById('toolOpenCutout').onclick = () => { const it = getActiveItem(); if (it) openWorkbenchForExistingItem(it); };
-      document.getElementById('toolFlipX').onclick = () => {
-        const it = getActiveItem(); if (!it) return;
-        it.flipX = !it.flipX;
-        state.studioMode === 'split' ? renderSplitView() : renderMatchItems();
-      };
+      document.getElementById('toolFlipX').onclick = () => { const it = getActiveItem(); if (!it) return; it.flipX = !it.flipX; state.studioMode === 'split' ? renderSplitView() : renderMatchItems(); };
       document.getElementById('toolResetRatio').onclick = () => {
         const it = getActiveItem(); if (!it) return;
-        it.scale = 1.0; it.scaleX = 1.0; it.rotate = 0;
-        it.brightness = 100; it.contrast = 100; it.saturate = 100;
+        it.scale = 1.0; it.scaleX = 1.0; it.rotate = 0; it.brightness = 100; it.contrast = 100; it.saturate = 100;
         it.warmth = 0; it.shadow = 40; it.opacity = 100; it.blendMode = 'normal';
         if (state.studioMode === 'split') { it.offX = 0; it.offY = 0; renderSplitView(); }
-        else {
-          it.warp = createDefaultWarp();
-          const pos = getAnchoredCoords(it.slot || 'top2');
-          it.xPct = pos.xPct; it.yPct = pos.yPct;
-          renderMatchItems();
-        }
+        else { it.warp = createDefaultWarp(); const pos = getAnchoredCoords(it.slot || 'top2'); it.xPct = pos.xPct; it.yPct = pos.yPct; renderMatchItems(); }
         syncStudioPanels();
       };
       document.getElementById('toolDeleteItem').onclick = () => {
-        if (state.studioMode === 'split') {
-          if (state.activeSplitCol >= 0) state.splitItems[state.activeSplitCol] = null;
-          state.activeSplitCol = -1;
-          renderSplitView();
-        } else {
-          state.placedItems = state.placedItems.filter(x => x.id !== state.selectedId);
-          state.lookSlots[state.activeLookSlot] = state.placedItems;
-          state.selectedId = null; state.warpMode = false;
-          renderMatchItems();
-        }
+        if (state.studioMode === 'split') { if (state.activeSplitCol >= 0) state.splitItems[state.activeSplitCol] = null; state.activeSplitCol = -1; renderSplitView(); }
+        else { state.placedItems = state.placedItems.filter(x => x.id !== state.selectedId); state.lookSlots[state.activeLookSlot] = state.placedItems; state.selectedId = null; state.warpMode = false; renderMatchItems(); }
         syncStudioPanels();
       };
 
-      // 옷장·피커·설정 버튼
       document.getElementById('btnClosetAdd').onclick = () => openGarmentPicker('match', 0);
       document.getElementById('btnClosePicker').onclick = () => document.getElementById('closetPickerModal').classList.add('hidden');
-      document.getElementById('btnPickerUploadNew').onclick = () => {
-        document.getElementById('closetPickerModal').classList.add('hidden');
-        openGarmentPicker('split', uploadContext.colIdx);
-      };
+      document.getElementById('btnPickerUploadNew').onclick = () => { document.getElementById('closetPickerModal').classList.add('hidden'); openGarmentPicker('split', uploadContext.colIdx); };
       document.getElementById('btnAddUserPhoto').onclick = openUserPhotoPicker;
 
-      // 파일 입력 핸들러
       document.getElementById('inputGarmentFile').onchange = (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
-        const r = new FileReader();
-        r.onload = (ev) => openWorkbenchForNewImage(ev.target.result, 'top2');
-        r.readAsDataURL(f);
+        const r = new FileReader(); r.onload = (ev) => openWorkbenchForNewImage(ev.target.result, 'top2'); r.readAsDataURL(f);
       };
       document.getElementById('inputUserPhotoFile').onchange = (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -2912,45 +3392,31 @@
           const im = await loadImg(ev.target.result);
           const c = document.createElement('canvas');
           const sc = Math.min(1, 1080 / Math.max(im.naturalWidth, im.naturalHeight));
-          c.width = Math.max(2, Math.round(im.naturalWidth * sc));
-          c.height = Math.max(2, Math.round(im.naturalHeight * sc));
+          c.width = Math.max(2, Math.round(im.naturalWidth * sc)); c.height = Math.max(2, Math.round(im.naturalHeight * sc));
           c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
           const p = { id: `up_${Date.now()}`, src: c.toDataURL('image/jpeg', 0.88), x: 0, y: 0, scale: 1, shoulderY: 24, waistY: 52 };
-          state.userPhotos.push(p);
-          state.activePhotoId = p.id;
-          savePhotosPref();
-          syncSettingsUI();
-          renderStageBackground();
-          syncStudioPanels();
-          notify('사진 등록됨');
+          state.userPhotos.push(p); state.activePhotoId = p.id; savePhotosPref();
+          syncSettingsUI(); renderStageBackground(); syncStudioPanels(); notify('사진 등록됨');
         };
         r.readAsDataURL(f);
       };
 
-      // 클립보드 이미지 붙여넣기 지원
       window.addEventListener('paste', (e) => {
         for (const it of (e.clipboardData && e.clipboardData.items) || []) {
           if (it.type.startsWith('image/')) {
-            const r = new FileReader();
-            r.onload = (ev) => openWorkbenchForNewImage(ev.target.result, 'top2');
-            r.readAsDataURL(it.getAsFile());
-            break;
+            const r = new FileReader(); r.onload = (ev) => openWorkbenchForNewImage(ev.target.result, 'top2'); r.readAsDataURL(it.getAsFile()); break;
           }
         }
       });
 
-      // 백업 / 복원 / 전체 삭제 (팝업 없이 2회 터치 확인 방식)
       document.getElementById('btnExportBackup').onclick = () => {
         const payload = JSON.stringify({ wardrobe: state.wardrobe, looks: state.looks, userPhotos: state.userPhotos, activePhotoId: state.activePhotoId });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
         a.download = `myfit_backup_${Date.now()}.json`;
-        document.body.appendChild(a); a.click(); a.remove();
-        notify('백업 저장됨');
+        document.body.appendChild(a); a.click(); a.remove(); notify('백업 저장됨');
       };
-      document.getElementById('btnImportBackup').onclick = () => {
-        const i = document.getElementById('inputBackupFile'); i.value = ''; i.click();
-      };
+      document.getElementById('btnImportBackup').onclick = () => { const i = document.getElementById('inputBackupFile'); i.value = ''; i.click(); };
       document.getElementById('inputBackupFile').onchange = (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         const r = new FileReader();
@@ -2977,35 +3443,29 @@
       const btnClear = document.getElementById('btnClearAllData');
       btnClear.onclick = async () => {
         if (!clearArmed) {
-          clearArmed = true;
-          btnClear.textContent = '한 번 더 터치';
-          clearArmTimer = setTimeout(() => {
-            clearArmed = false;
-            btnClear.textContent = '전체 삭제';
-          }, 3000);
+          clearArmed = true; btnClear.textContent = '한 번 더 터치';
+          clearArmTimer = setTimeout(() => { clearArmed = false; btnClear.textContent = '전체 삭제'; }, 3000);
           return;
         }
-        clearTimeout(clearArmTimer);
-        clearArmed = false;
-        btnClear.textContent = '전체 삭제';
+        clearTimeout(clearArmTimer); clearArmed = false; btnClear.textContent = '전체 삭제';
         await DB.clear('wardrobe'); await DB.clear('looks'); await DB.clear('prefs');
         state.wardrobe = []; state.looks = []; state.userPhotos = []; state.activePhotoId = null;
         state.placedItems = []; state.lookSlots = { A: [], B: [], C: [] }; state.lookSlots.A = state.placedItems;
+        state.aiResultBySlot = { A: null, B: null, C: null };
         state.splitItems = [null, null, null, null]; state.selectedId = null; state.activeSplitCol = -1;
         renderCloset(); renderLookbook(); syncSettingsUI(); renderStageBackground(); renderMatchItems(); syncStudioPanels();
         notify('전체 삭제됨');
       };
 
       window.addEventListener('resize', () => {
-        if (state.view === 'studio') {
-          state.studioMode === 'split' ? renderSplitView() : renderMatchItems();
-        }
+        if (state.view === 'studio') state.studioMode === 'split' ? renderSplitView() : renderMatchItems();
       });
     }
 
     // ==================== 11. 앱 초기화 ====================
     async function init() {
       initWorkbenchEvents();
+      initAiStudioEvents();
       bindEvents();
       await DB.init();
       const savedP = await DB.getPref('userPhotos');
@@ -3013,6 +3473,8 @@
         state.userPhotos = savedP.list;
         state.activePhotoId = savedP.activeId || savedP.list[0]?.id || null;
       }
+      const savedAi = await DB.getPref('aiConfig');
+      if (savedAi && typeof savedAi === 'object') Object.assign(state.aiConfig, savedAi);
       state.wardrobe = await DB.getAll('wardrobe');
       state.looks = await DB.getAll('looks');
       renderCloset();
